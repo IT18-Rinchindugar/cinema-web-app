@@ -2,6 +2,133 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  box-sizing: border-box;
+:root {
+  --primary:#EA0504;
+  --secondary: #0501B7;
+  --color-1: #7B035A;
+  --color-2: #53027A;
+  --green: #6AD655;
+  --background: #1D1D1D;
+  --grey: #707070;
+  --white: #fff;
+  --transparent: transparent;
+}
+
+@layer components {
+  @font-face {
+    font-family: 'Nunito';
+    src: url('/fonts/Nunito-Bold.ttf') format('TrueType');
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  @font-face {
+    font-family: 'Nunito';
+    src: url('/fonts/Nunito-SemiBold.ttf') format('TrueType');
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @font-face {
+    font-family: 'Nunito';
+    src: url('/fonts/Nunito-Medium.ttf') format('TrueType');
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @font-face {
+    font-family: 'Nunito';
+    src: url('/fonts/Nunito-Regular.ttf') format('TrueType');
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  html {
+    font-family: Nunito, system-ui, sans-serif;
+  }
+
+  .font-heading {
+    font-family: Nunito;
+    font-style: normal;
+    font-weight: 700;
+    color: var(--color-white);
+  }
+
+  .font-paragraph {
+    font-family: Nunito;
+    font-style: normal;
+    font-weight: 500;
+    color: var(--color-white);
+  }
+
+  .h1,
+  .h2,
+  .h3,
+  .h4 {
+    @apply font-heading;
+  }
+
+  .h1 {
+    font-size: 1.375rem;
+    line-height: 1.875rem;
+    letter-spacing: 0em;
+  }
+
+  .h2 {
+    font-size: 1.125rem;
+    line-height: 1.5625rem;
+    letter-spacing: 0em;
+  }
+
+  .h3 {
+    font-size: 1rem;
+    line-height: 1.375rem;
+    letter-spacing: 0em;
+    font-weight: 600;
+  }
+
+  .h4 {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0em;
+  }
+
+  .p1 {
+    @apply font-paragraph;
+    
+    font-size: 1.5rem;
+    line-height: 2rem;
+    letter-spacing: 0em;
+    font-weight: 400;
+  }
+
+  .p2 {
+    /* 1rem - 16px */
+    @apply font-paragraph;
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+    letter-spacing: 0em;
+    font-weight: 400;
+  }
+
+  .p3 {
+    @apply font-paragraph;
+    font-size: 1rem; 
+    line-height: 1.25rem;
+    letter-spacing: 0em;
+  }
+
+  p {
+    @apply p2;
+  }
+
+  .container {
+    @apply mx-auto
+      max-w-screen-xl
+      px-5
+      md:px-10
+      lg:px-10
+      xl:px-10
+      2xl:px-0;
+  }
 }
