@@ -6,7 +6,7 @@ import { HeadingDefaultProps, HeadingProps } from "@/types/elements/Typography";
 function Heading({
   type,
   label,
-  color,
+  color = "white",
   className,
 }: HeadingProps & typeof HeadingDefaultProps) {
   return (

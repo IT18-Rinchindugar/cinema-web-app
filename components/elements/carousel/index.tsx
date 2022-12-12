@@ -2,11 +2,12 @@ import React from "react";
 import Image from "next/image";
 import slide from "assets/images/slide01.jpg";
 import { Carousel } from "react-responsive-carousel";
-import { ArrowNext, ArrowPrev } from "../icons";
+import { ArrowNext, ArrowPrev } from "@/components/elements/icons";
 
 function CarouselX() {
   return (
     <Carousel
+      selectedItem={1}
       renderArrowPrev={(clickHandler, hasPrev) =>
         hasPrev && (
           <button

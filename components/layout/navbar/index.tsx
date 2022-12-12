@@ -25,7 +25,7 @@ function Navbar() {
   ];
 
   return (
-    <header className="background-color">
+    <header className="core-lg">
       <Container>
         <div className="flex items-center h-24">
           <div className="w-2/6 items-center">

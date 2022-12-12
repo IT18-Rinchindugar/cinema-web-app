@@ -1,0 +1,42 @@
+import Image from "next/image";
+import React from "react";
+import imageResizer, { imageLoader } from "utils/imageResizer";
+import { Heading } from "@/components/elements/typography";
+
+type MovieComingCoonCardType = {
+  name: string;
+  className?: string;
+  thumbnailImage?: string;
+  onOrder: () => void;
+  startDate: string;
+};
+
+function MovieComingCoonCard(props: MovieComingCoonCardType) {
+  const {
+    onOrder,
+    name,
+    startDate,
+    className,
+    thumbnailImage = "https://www.urgoo.mn/Files/FilmPosterGraphic/HO00001106.jpg",
+  } = props;
+  return (
+    <section className={`max-w-[20.125rem] text-center ${className}`}>
+      <figure className="h-45 w-45">
+        <Image
+          src={thumbnailImage}
+          width={322}
+          height={480}
+          loader={imageLoader}
+          blurDataURL={imageResizer(thumbnailImage, 100, 100, 10)}
+          placeholder="blur"
+          quality={100}
+          alt="thumbnail image"
+        />
+      </figure>
+      <Heading type="h2" label={name} color="white" className="mt-2" />
+      <Heading type="h2" label={`${startDate} - аас`} color="white" />
+    </section>
+  );
+}
+
+export default MovieComingCoonCard;

@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "name": "Avatar: The Way of Water",
+    "thumbnailImage": "https://www.urgoo.mn/Files/FilmPosterGraphic/HO00001106.jpg",
+    "startDate": "2022.12.15"
+  },
+  {
+    "id": 2,
+    "name": "Puss in Boots: The Last Wish",
+    "startDate": "2022.12.15",
+    "thumbnailImage": "https://www.urgoo.mn/Files/FilmPosterGraphic/HO00001129.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Puss in Boots: The Last Wish",
+    "startDate": "2022.12.15",
+    "thumbnailImage": "https://www.urgoo.mn/Files/FilmPosterGraphic/HO00001174.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Avatar: The Way of Water",
+    "startDate": "2022.12.15",
+    "thumbnailImage": "https://www.urgoo.mn/Files/FilmPosterGraphic/HO00001106.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Puss in Boots: The Last Wish",
+    "startDate": "2022.12.15",
+    "thumbnailImage": "https://www.urgoo.mn/Files/FilmPosterGraphic/HO00001129.jpg"
+  },
+  {
+    "id": 6,
+    "name": "Puss in Boots: The Last Wish",
+    "startDate": "2022.12.15",
+    "thumbnailImage": "https://www.urgoo.mn/Files/FilmPosterGraphic/HO00001174.jpg"
+  }
+]

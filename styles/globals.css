@@ -57,7 +57,7 @@
   .font-paragraph {
     font-family: Nunito;
     font-style: normal;
-    font-weight: 500;
+    font-weight: 400;
     color: var(--color-white);
   }
 
@@ -75,19 +75,26 @@
   }
 
   .h2 {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    letter-spacing: 0em;
+    font-weight: 400;
+  }
+
+  .h3 {
     font-size: 1.125rem;
     line-height: 1.5625rem;
     letter-spacing: 0em;
   }
 
-  .h3 {
+  .h4 {
     font-size: 1rem;
     line-height: 1.375rem;
     letter-spacing: 0em;
     font-weight: 600;
   }
 
-  .h4 {
+  .h5 {
     font-size: 0.875rem;
     line-height: 1.25rem;
     letter-spacing: 0em;
@@ -96,8 +103,8 @@
   .p1 {
     @apply font-paragraph;
     
-    font-size: 1.5rem;
-    line-height: 2rem;
+    font-size: 1.25rem;
+    line-height: 1.75rem;
     letter-spacing: 0em;
     font-weight: 400;
   }
@@ -132,7 +139,7 @@
       2xl:px-0;
   }
 
-  .background-color {
+  .core-lg {
     background: linear-gradient(270deg, #EA0504 -19.05%, #0501B7 132.95%);
     @apply backdrop-blur;
   }
