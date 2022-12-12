@@ -9,8 +9,10 @@ interface LayoutProps {
 
 function Layout({ children }: LayoutProps) {
   return (
-    <div>
-      <Navbar />
+    <div className="bg-background">
+      <section className="relative !z-50">
+        <Navbar />
+      </section>
       {children}
       <Footer />
     </div>
