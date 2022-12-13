@@ -15,6 +15,10 @@ function Navbar() {
       path: "/news",
     },
     {
+      label: "Захиалах",
+      path: "/orders",
+    },
+    {
       label: "Бидний тухай",
       path: "/about",
     },
@@ -35,12 +39,16 @@ function Navbar() {
           </div>
           <div className={`flex align-center justify-center w-4/6`}>
             {headers.map((header) => (
-              <Link href={header.path} key={header.path} className="ml-11">
+              <Link
+                href={header.path}
+                key={header.path}
+                className="ml-6 xl:ml-9"
+              >
                 <Heading
                   label={header.label}
-                  type="h4"
+                  type="h5"
                   color="white"
-                  className="uppercase hover:text-primary"
+                  className="xl:h4 uppercase hover:text-primary"
                 />
               </Link>
             ))}

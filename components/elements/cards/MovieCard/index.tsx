@@ -1,8 +1,8 @@
 import Image from "next/image";
 import React from "react";
 import imageResizer, { imageLoader } from "utils/imageResizer";
-import Button from "../../buttons";
-import { Heading, Paragraph } from "../../typography";
+import Button from "@/components/elements/buttons";
+import { Heading, Paragraph } from "@/components/elements/typography";
 
 type MovieCardType = {
   name: string;
