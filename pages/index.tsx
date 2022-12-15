@@ -9,6 +9,7 @@ import { Heading } from "@/components/elements/typography";
 
 import movieData from "data/movie.json";
 import moment from "moment";
+import { FacebookEmbed } from "react-social-media-embed";
 
 export default function Home() {
   return (
@@ -109,6 +110,12 @@ export default function Home() {
           </section>
         </section>
       </Container>
+      {/* <section>
+        <FacebookEmbed
+          url="https://www.facebook.com/andrewismusic/posts/451971596293956"
+          width={550}
+        />
+      </section> */}
     </section>
   );
 }
