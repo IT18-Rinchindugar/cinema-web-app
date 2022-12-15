@@ -1,6 +1,7 @@
 import Button from "@/components/elements/buttons";
 import MovieCard from "@/components/elements/cards/MovieCard";
 import MovieComingCoonCard from "@/components/elements/cards/MovieComingCoonCard";
+import ArticleLongCard from "@/components/elements/cards/ArticleLongCard";
 import CarouselX from "@/components/elements/carousel";
 import Container from "@/components/elements/container";
 import PriceTable from "@/components/elements/table/PriceTable";
@@ -83,6 +84,28 @@ export default function Home() {
                 <PriceTable label="7000₮" />
               </section>
             </section>
+          </section>
+        </section>
+        {/* Article-section */}
+        <section className="w-full mt-14">
+          <section className="text-center">
+            <Button className="core-lg w-[21.5rem]">
+              <Heading label="МЭДЭЭ, МЭДЭЭЛЭЛ" type="h3" color="white" />
+            </Button>
+          </section>
+          <section className="mt-11 w-full grid grid-cols-1 md:grid-cols-2 gap-10 rounded-lg overflow-hidden">
+            <ArticleLongCard
+              title="Тэнүүн их говьдоо нэрээ мөнхөлж тэшүүлэн жонжиж бурханы орондоо одсон хайрт дуучин минь алтан тайз"
+              onClick={() => {}}
+            />
+            <ArticleLongCard
+              title="Тэнүүн их говьдоо нэрээ мөнхөлж тэшүүлэн жонжиж бурханы орондоо одсон хайрт дуучин минь алтан тайз"
+              onClick={() => {}}
+            />
+            <ArticleLongCard
+              title="Тэнүүн их говьдоо нэрээ мөнхөлж тэшүүлэн жонжиж бурханы орондоо одсон хайрт дуучин минь алтан тайз"
+              onClick={() => {}}
+            />
           </section>
         </section>
       </Container>

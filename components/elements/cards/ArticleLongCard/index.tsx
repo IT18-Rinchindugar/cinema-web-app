@@ -1,0 +1,58 @@
+import Image from "next/image";
+import React from "react";
+import imageResizer, { imageLoader } from "utils/imageResizer";
+import Button from "@/components/elements/buttons";
+import { Heading, Paragraph } from "@/components/elements/typography";
+import { ArrowDroprightCircle } from "../../icons";
+import Colors from "constants/Colors";
+
+type ArticleLongCardType = {
+  title: string;
+  className?: string;
+  thumbnailImage?: string;
+  onClick: () => void;
+};
+
+function ArticleLongCard(props: ArticleLongCardType) {
+  const {
+    onClick,
+    title,
+    className,
+    thumbnailImage = "https://images.pexels.com/photos/9990965/pexels-photo-9990965.jpeg",
+  } = props;
+  return (
+    <section
+      className={`flex !w-full justify-between bg-[#343434] p-5 rounded-lg ${className}`}
+    >
+      <figure className="!min-w-[8.75rem] md:!min-w-[12.75rem]">
+        <Image
+          src={thumbnailImage}
+          width={296}
+          height={214}
+          loader={imageLoader}
+          blurDataURL={imageResizer(thumbnailImage, 100, 100, 10)}
+          placeholder="blur"
+          quality={100}
+          alt="thumbnail image"
+          className="rounded-lg"
+        />
+      </figure>
+      <section className="max-w-[20rem] flex flex-col pl-4">
+        <Heading type="h2" label={title} color="white" className="mt-2" />
+        <section className="mt-2 w-full text-center">
+          <Button onClick={onClick}>
+            <Paragraph type="p2" label="Дэлгэрэнгүй" color="white" />
+            <ArrowDroprightCircle
+              className="ml-2"
+              width={21}
+              height={21}
+              fill={Colors.white}
+            />
+          </Button>
+        </section>
+      </section>
+    </section>
+  );
+}
+
+export default ArticleLongCard;
