@@ -4,14 +4,14 @@ import imageResizer, { imageLoader } from "utils/imageResizer";
 import Button from "@/components/elements/buttons";
 import { Heading, Paragraph } from "@/components/elements/typography";
 
-type MovieTicketCardType = {
+type MovieTimeCardType = {
   className?: string;
   thumbnailImage?: string;
   onOrder: () => void;
   times: string[];
 };
 
-function MovieTicketCard(props: MovieTicketCardType) {
+function MovieTimeCard(props: MovieTimeCardType) {
   const {
     onOrder,
     className,
@@ -45,4 +45,4 @@ function MovieTicketCard(props: MovieTicketCardType) {
   );
 }
 
-export default MovieTicketCard;
+export default MovieTimeCard;

@@ -2,9 +2,11 @@ import Container from "@/components/elements/container";
 import { Heading } from "@/components/elements/typography";
 
 import movieData from "data/movie.json";
-import MovieTicketCard from "@/components/elements/cards/MovieTicketCard";
+import MovieTimeCard from "@/components/elements/cards/MovieTimeCard";
+import { useRouter } from "next/router";
 
 export default function Home() {
+  const router = useRouter();
   return (
     <section>
       <Container>
@@ -18,9 +20,9 @@ export default function Home() {
               className="flex justify-center items-center"
               key={movie.id}
             >
-              <MovieTicketCard
+              <MovieTimeCard
                 thumbnailImage={movie.thumbnailImage}
-                onOrder={() => {}}
+                onOrder={() => router.push("/ticket")}
                 times={["15:30", "17:30", "18:00"]}
               />
             </section>
