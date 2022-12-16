@@ -143,6 +143,12 @@
     background: linear-gradient(270deg, #EA0504 -19.05%, #0501B7 132.95%);
     @apply backdrop-blur;
   }
+
+  .red-lg {
+    background: linear-gradient(270deg, #7B035A -48.09%, #B70101 119.29%);
+    @apply backdrop-blur;
+  }
+
   .h-screen-60 {
     height: 60vh;
   }
