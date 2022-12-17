@@ -1,55 +1,11 @@
 import Button from "@/components/elements/buttons";
 import MovieDetailCard from "@/components/elements/cards/MovieDetailCard";
 import Container from "@/components/elements/container";
-import {
-  LeftDroprightCircle,
-  RightDroprightCircle,
-} from "@/components/elements/icons";
+import SeatControl from "@/components/elements/seatcontrol";
 import { Heading, Paragraph } from "@/components/elements/typography";
 import { useRouter } from "next/router";
 import React, { useState } from "react";
 import { priceT } from "utils/commen";
-
-type CountControlType = {
-  title: string;
-  price: string;
-  count: number;
-  totalCount: number;
-  onChange: (count: number) => void;
-  className?: string;
-};
-
-function CountControl(props: CountControlType) {
-  const { count, onChange, title, price, className, totalCount } = props;
-  return (
-    <section className={`flex items-center justify-between ${className}`}>
-      <Heading type="h1" label={title} color="white" className="mr-3.5 w-24" />
-      <section className="flex items-center justify-between">
-        <button
-          disabled={totalCount === 0 || count === 0}
-          onClick={() => onChange(-1)}
-        >
-          <LeftDroprightCircle />
-        </button>
-        <div className="bg-green mx-6 w-14 py-0.5 text-center rounded-lg">
-          <Heading type="h1" label={`${count}`} color="background" />
-        </div>
-        <button
-          disabled={totalCount === 10 || count === 10}
-          onClick={() => onChange(1)}
-        >
-          <RightDroprightCircle />
-        </button>
-      </section>
-      <Heading
-        type="h1"
-        label={`${priceT(price)}₮`}
-        color="white"
-        className="w-24 ml-4 text-right"
-      />
-    </section>
-  );
-}
 
 function Ticket() {
   const router = useRouter();
@@ -67,7 +23,7 @@ function Ticket() {
         <section className="mt-11 h-screen-80 lg:flex lg:h-screen-60 w-full justify-center">
           <MovieDetailCard />
           <section className="mt-8 max-w-[30.125rem]">
-            <CountControl
+            <SeatControl
               title="Том хүн"
               totalCount={ticketCount}
               price="15000"
@@ -77,7 +33,7 @@ function Ticket() {
                 setPersonCount((prev) => prev + c);
               }}
             />
-            <CountControl
+            <SeatControl
               title="Хүүхэд"
               price="7000"
               totalCount={ticketCount}
@@ -114,8 +70,10 @@ function Ticket() {
                   <Paragraph label="Буцах" className="my-1" />
                 </Button>
                 <Button
-                  onClick={() => router.push("/ticket-number")}
+                  onClick={() => router.push("/movieseat")}
                   className="w-44"
+                  disabled={ticketCount === 0}
+                  bgColor={ticketCount === 0 ? "grey" : "green"}
                 >
                   <Paragraph label="Үргэлжлүүлэх" className="my-1" />
                 </Button>

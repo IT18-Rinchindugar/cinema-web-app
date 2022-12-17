@@ -8,4 +8,5 @@ export type ButtonProps = {
   height?: string;
   className?: string;
   type?: "button" | "submit";
+  disabled?: boolean;
 };

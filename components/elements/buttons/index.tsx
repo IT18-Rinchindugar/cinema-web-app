@@ -10,6 +10,7 @@ function Button({
   onClick,
   className,
   type = "button",
+  disabled,
 }: ButtonProps) {
   return (
     <button
@@ -17,6 +18,7 @@ function Button({
       onClick={onClick}
       className={`${styles.container} ${className}`}
       style={{ backgroundColor: Colors[bgColor] }}
+      disabled={disabled}
     >
       <div className="flex items-center justify-center">{children}</div>
     </button>
