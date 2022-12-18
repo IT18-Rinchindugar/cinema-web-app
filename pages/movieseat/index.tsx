@@ -75,7 +75,7 @@ function TicketNumber() {
             <Button
               disabled={available !== selectSeat.length}
               bgColor={available !== selectSeat.length ? "grey" : "green"}
-              onClick={() => {}}
+              onClick={() => router.push("/payment")}
               className="w-44 ml-8"
             >
               <Paragraph label="Үргэлжлүүлэх" className="my-1" />
