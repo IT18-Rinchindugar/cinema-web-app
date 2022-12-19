@@ -30,6 +30,8 @@ function MovieCard(props: MovieCardType) {
           placeholder="blur"
           quality={100}
           alt="thumbnail image"
+          onClick={onOrder}
+          className="cursor-pointer"
         />
       </figure>
       <Heading type="h2" label={name} color="white" className="mt-2" />

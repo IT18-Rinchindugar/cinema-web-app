@@ -6,12 +6,15 @@ import CarouselX from "@/components/elements/carousel";
 import Container from "@/components/elements/container";
 import PriceTable from "@/components/elements/table/PriceTable";
 import { Heading } from "@/components/elements/typography";
-
-import movieData from "data/movie.json";
 import moment from "moment";
-import { FacebookEmbed } from "react-social-media-embed";
+import { useMoviesNowShowing, useMoviesUpcoming } from "hooks/movies";
+import { useRouter } from "next/router";
+import "moment/locale/mn";
 
 export default function Home() {
+  const router = useRouter();
+  const { data: upcomingMovies } = useMoviesUpcoming();
+  const { data: showingMovies } = useMoviesNowShowing();
   return (
     <section>
       <CarouselX />
@@ -22,21 +25,28 @@ export default function Home() {
           </Button>
         </section>
         <section className="mt-6">
-          <Heading type="h2" label="Өнөөдөр: 2022.12.10, Бямба" color="white" />
+          <Heading
+            type="h2"
+            label={`Өнөөдөр: ${moment().format(
+              "YYYY.MM.DD"
+            )},  ${moment().format("dddd")}`}
+            color="white"
+          />
         </section>
         <section className="mt-11 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-12">
-          {movieData.map((movie) => (
-            <section
-              className="flex justify-center items-center"
-              key={movie.id}
-            >
-              <MovieCard
-                name={movie.name}
-                thumbnailImage={movie.thumbnailImage}
-                onOrder={() => {}}
-              />
-            </section>
-          ))}
+          {showingMovies &&
+            showingMovies.map((movie) => (
+              <section
+                className="flex justify-center items-center"
+                key={movie.id}
+              >
+                <MovieCard
+                  name={movie.name}
+                  thumbnailImage={movie.poster}
+                  onOrder={() => router.push(`/movies/${movie.id}`)}
+                />
+              </section>
+            ))}
         </section>
         <section className="w-full mt-14">
           <section className="text-center">
@@ -45,19 +55,20 @@ export default function Home() {
             </Button>
           </section>
           <section className="mt-11 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-12">
-            {movieData.slice(0, 4).map((movie) => (
-              <section
-                className="flex justify-center items-center"
-                key={movie.id}
-              >
-                <MovieComingCoonCard
-                  name={movie.name}
-                  thumbnailImage={movie.thumbnailImage}
-                  startDate={moment(movie.startDate).format("YYYY.MM.DD")}
-                  onOrder={() => {}}
-                />
-              </section>
-            ))}
+            {upcomingMovies &&
+              upcomingMovies.map((movie) => (
+                <section
+                  className="flex justify-center items-center"
+                  key={movie.id}
+                >
+                  <MovieComingCoonCard
+                    name={movie.name}
+                    thumbnailImage="https://www.urgoo.mn/Files/FilmPosterGraphic/HO00001106.jpg"
+                    startDate={moment(movie.releaseDate).format("YYYY.MM.DD")}
+                    onOrder={() => router.push(`/movies/${movie.id}`)}
+                  />
+                </section>
+              ))}
           </section>
         </section>
         {/* price-section */}

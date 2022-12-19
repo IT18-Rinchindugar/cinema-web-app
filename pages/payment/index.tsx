@@ -1,20 +1,13 @@
 import Container from "@/components/elements/container";
-import UserPaymentForm from "@/components/elements/form/UserPaymentForm";
 import { Heading, Paragraph } from "@/components/elements/typography";
 import { useRouter } from "next/router";
-import React, { useState } from "react";
+import React from "react";
 import Qpay from "assets/images/Qpay.png";
 import Image from "next/image";
 import Button from "@/components/elements/buttons";
 import styles from "./payment.module.css";
 import { Formik } from "formik";
 import * as Yup from "yup";
-
-type ValidateType = {
-  username: string;
-  phoneNumber: string;
-  email: string;
-};
 
 function Payment() {
   const router = useRouter();

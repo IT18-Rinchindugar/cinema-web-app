@@ -63,10 +63,7 @@ function Ticket() {
                 />
               </section>
               <section className="mt-10 flex justify-between">
-                <Button
-                  onClick={() => router.push("/orders")}
-                  className="w-44 red-lg"
-                >
+                <Button onClick={() => router.back()} className="w-44 red-lg">
                   <Paragraph label="Буцах" className="my-1" />
                 </Button>
                 <Button

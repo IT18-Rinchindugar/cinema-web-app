@@ -4,6 +4,15 @@ const baseURL = `${BACKEND_URL}/api/`;
 const SERVER_SETTINGS = {
   BACKEND_URL,
   baseURL,
+  getMoviesUpcoming: {
+    url: "movies/upcoming",
+  },
+  getMoviesNowShowing: {
+    url: "movies/now-showing",
+  },
+  getMovies: {
+    url: "movies",
+  },
 };
 
 export default SERVER_SETTINGS;

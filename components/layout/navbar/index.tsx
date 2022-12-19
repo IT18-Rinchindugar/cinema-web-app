@@ -16,7 +16,7 @@ function Navbar() {
     },
     {
       label: "Захиалах",
-      path: "/orders",
+      path: "/movies",
     },
     {
       label: "Бидний тухай",
