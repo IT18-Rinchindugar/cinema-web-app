@@ -7,6 +7,8 @@ import {
 } from "types/modules/movie";
 import SERVER_SETTINGS from "utils/serverSettings";
 import { OrderType } from "@/types/modules/payment";
+import { getDeviceToken } from "context/movieSeatContext";
+import uuid from "react-uuid";
 
 export async function getMoviesNowShowing() {
   const response = await directApi.get<MovieType[]>(
@@ -52,11 +54,21 @@ export async function postBooking(
   },
   provider = "QPAY"
 ): Promise<OrderType> {
+  let deviceToken = getDeviceToken();
+
+  if (!deviceToken) {
+    deviceToken = uuid();
+    localStorage.setItem("deviceToken", deviceToken);
+  }
+
   const response = await directApi.post(
     `${SERVER_SETTINGS.getBookings.url}/${showTimeId}`,
     {
       seats,
-      user,
+      user: {
+        ...user,
+        deviceToken,
+      },
       provider,
     }
   );

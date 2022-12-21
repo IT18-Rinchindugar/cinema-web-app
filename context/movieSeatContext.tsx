@@ -44,6 +44,11 @@ export function getTicket() {
   return localStorage.getItem("ticket");
 }
 
+export function getDeviceToken() {
+  if (!process.browser) return null;
+  return localStorage.getItem("deviceToken");
+}
+
 export const MovieSeatContext = React.createContext(defaultValue);
 
 export function MovieSeatContextProvider({

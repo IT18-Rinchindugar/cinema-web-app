@@ -10,11 +10,23 @@ import moment from "moment";
 import { useMoviesNowShowing, useMoviesUpcoming } from "hooks/movies";
 import { useRouter } from "next/router";
 import "moment/locale/mn";
+import { useEffect } from "react";
+import uuid from "react-uuid";
+import { getDeviceToken } from "context/movieSeatContext";
 
 export default function Home() {
   const router = useRouter();
   const { data: upcomingMovies } = useMoviesUpcoming();
   const { data: showingMovies } = useMoviesNowShowing();
+
+  useEffect(() => {
+    const deviceToken = getDeviceToken();
+    if (!deviceToken) {
+      const generateToken = uuid();
+      localStorage.setItem("deviceToken", generateToken);
+    }
+  }, []);
+
   return (
     <section>
       <CarouselX />
