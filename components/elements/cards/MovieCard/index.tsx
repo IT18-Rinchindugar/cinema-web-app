@@ -34,8 +34,8 @@ function MovieCard(props: MovieCardType) {
           className="cursor-pointer"
         />
       </figure>
-      <Heading type="h2" label={name} color="white" className="mt-2" />
-      <Button onClick={onOrder} className="my-6 !px-9 !py-3">
+      <Heading label={name} color="white" className="mt-2 h5 sm:h2" />
+      <Button onClick={onOrder} className="my-6 sm:!px-9 sm:!py-3">
         <Paragraph type="p2" label="Захиалах" color="white" />
       </Button>
     </section>

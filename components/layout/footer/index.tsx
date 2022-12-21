@@ -9,34 +9,44 @@ function Footer() {
   return (
     <footer className="mt-10">
       <Container>
-        <section className="flex h-[4.5rem]">
-          <div className="w-2/3 flex">
+        <section className="sm:flex h-[4.5rem]">
+          <div className="w-full sm:w-2/3 flex justify-between sm:justify-start">
             <Heading
-              label="Мэдээ, мэдээлэл"
               type="h4"
+              label="Мэдээ, мэдээлэл"
               color="white"
-              className="uppercase hover:text-primary mr-10"
+              className="sm:uppercase hover:text-primary mr-4 sm:mr-10 leading-3 text-[12px] sm:h4"
             />
             <Heading
               label="Бидний тухай"
               type="h4"
               color="white"
-              className="uppercase hover:text-primary mr-10"
+              className="sm:uppercase hover:text-primary mr-4 sm:mr-10 leading-3 text-[12px] sm:h4"
             />
             <Heading
               label="Холбоо барих"
               type="h4"
               color="white"
-              className="uppercase hover:text-primary mr-10"
+              className="sm:uppercase hover:text-primary mr-4 sm:mr-10 leading-3 text-[12px]  sm:h4"
             />
           </div>
-          <div className={`flex align-center justify-center w-1/3`}>
-            <PhoneSquareAlt width={20} height={20} fill={Colors.white} />
+          <div
+            className={`flex w-full justify-center items-center sm:items-start sm:justify-end sm:w-1/3  mt-4 sm:mt-0`}
+          >
+            <section className="flex items-center">
+              <PhoneSquareAlt width={20} height={20} fill={Colors.white} />
+              <Heading
+                label="Лавлах утас:"
+                type="h4"
+                color="white"
+                className="uppercase hover:text-primary ml-2 leading-3 text-[12px] sm:h4"
+              />
+            </section>
             <Heading
-              label="Лавлах утас: 88170102, 88126424"
+              label="88170102, 88126424"
               type="h4"
               color="white"
-              className="uppercase hover:text-primary mr-10 ml-2"
+              className="uppercase hover:text-primary ml-4 leading-3 text-[12px] sm:h4"
             />
           </div>
         </section>

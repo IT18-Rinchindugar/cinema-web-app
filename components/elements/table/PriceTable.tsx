@@ -13,7 +13,7 @@ function PriceTable({ className, label, type = "h1" }: PriceTableProps) {
     <Heading
       label={label}
       type={type}
-      className={`mb-0.5 bg-[#343434] text-center p-3.5 ${className}`}
+      className={`mb-0.5 bg-[#343434] text-center p-3.5 h5 sm:h1 ${className}`}
     />
   );
 }

@@ -20,7 +20,9 @@ function TicketSeat(props: TicketSeatType) {
   const { data } = useContext(MovieSeatContext);
   const { onSelectSeat, className, seats, selectSeat } = props;
   return (
-    <section className={`mb-2.5 flex justify-start ${className}`}>
+    <section
+      className={`mb-2.5 w-full scroll-smooth flex justify-start ${className}`}
+    >
       {seats &&
         seats.map((col) => (
           <SeatNumberButton

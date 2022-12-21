@@ -1,11 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
-import Logo from "assets/images/Logo.svg";
+import Logo from "@/components/elements/logo";
 import Container from "@/components/elements/container";
 import { Heading } from "@/components/elements/typography";
+import NavMenu from "@/components/elements/menu";
+import { NavMenuItem } from "@/types/elements/Menu";
 
 function Navbar() {
-  const headers = [
+  const headers: NavMenuItem[] = [
     {
       label: "Эхлэл",
       path: "/",
@@ -31,19 +32,15 @@ function Navbar() {
   return (
     <header className="core-lg">
       <Container>
-        <div className="flex items-center h-24">
+        <div className="flex items-center h-20 lg:h-24">
           <div className="w-2/6 items-center">
             <Link href="/">
-              <Image
-                src="/logo.png"
-                className="mt-8"
-                width={386}
-                height={142}
-                alt=""
-              />
+              <section className="w-[16rem] lg:w-[24rem] mt-3.5">
+                <Logo size={240} />
+              </section>
             </Link>
           </div>
-          <div className={`flex align-center justify-center w-4/6`}>
+          <div className={`hidden lg:flex align-center justify-center w-4/6`}>
             {headers.map((header) => (
               <Link
                 href={header.path}
@@ -58,6 +55,9 @@ function Navbar() {
                 />
               </Link>
             ))}
+          </div>
+          <div className="flex lg:hidden justify-end w-4/6">
+            <NavMenu headers={headers} />
           </div>
         </div>
       </Container>

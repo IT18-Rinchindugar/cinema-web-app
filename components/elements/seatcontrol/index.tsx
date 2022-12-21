@@ -19,7 +19,12 @@ function SeatControl(props: SeatControlType) {
   const { count, onChange, title, price, className, totalCount } = props;
   return (
     <section className={`flex items-center justify-between ${className}`}>
-      <Heading type="h1" label={title} color="white" className="mr-3.5 w-24" />
+      <Heading
+        type="h1"
+        label={title}
+        color="white"
+        className="mr-1 sm:mr-3.5 w-24 h3 sm:h1"
+      />
       <section className="flex items-center justify-between">
         <button
           disabled={totalCount === 0 || count === 0}
@@ -27,7 +32,7 @@ function SeatControl(props: SeatControlType) {
         >
           <LeftDroprightCircle />
         </button>
-        <div className="bg-green mx-6 w-14 py-0.5 text-center rounded-lg">
+        <div className="bg-green mx-3 sm:mx-6 w-14 py-0.5 text-center rounded-lg">
           <Heading type="h1" label={`${count}`} color="background" />
         </div>
         <button
@@ -41,7 +46,7 @@ function SeatControl(props: SeatControlType) {
         type="h1"
         label={`${priceT(price)}₮`}
         color="white"
-        className="w-24 ml-4 text-right"
+        className="w-24 ml-1 sm:ml-4 text-right h3 sm:h1"
       />
     </section>
   );

@@ -32,9 +32,9 @@ function MovieDetailCard(props: MovieDetailCardType) {
           alt="thumbnail image"
         />
       </figure>
-      <section className="ml-10 flex flex-col w-full text-left">
-        <Paragraph type="p1" label="Үзвэрийн нэр:" className="mt-8" />
-        <Heading type="h1" label={name} />
+      <section className="ml-10 mr-4 flex flex-col w-full text-left">
+        <Paragraph type="p1" label="Үзвэрийн нэр:" className="sm:mt-8" />
+        <Heading type="h1" label={name} className="h mt-0.5 sm:h3" />
         <Paragraph type="p1" label="Огноо:" className="mt-8" />
         <Heading type="h1" label={moment(startTime).format("YYYY.MM.DD")} />
         <Paragraph type="p1" label="Цаг:" className="mt-8" />

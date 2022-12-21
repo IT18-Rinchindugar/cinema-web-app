@@ -22,7 +22,7 @@ function ArticleLongCard(props: ArticleLongCardType) {
   } = props;
   return (
     <section
-      className={`flex !w-full justify-between bg-[#343434] p-5 rounded-lg ${className}`}
+      className={`flex !w-full justify-between bg-[#343434] p-2 sm:p-5 rounded-lg ${className}`}
     >
       <figure className="!min-w-[8.75rem] md:!min-w-[12.75rem]">
         <Image
@@ -37,11 +37,21 @@ function ArticleLongCard(props: ArticleLongCardType) {
           className="rounded-lg"
         />
       </figure>
-      <section className="max-w-[20rem] flex flex-col pl-4">
-        <Heading type="h2" label={title} color="white" className="mt-2" />
+      <section className="sm:max-w-[20rem] flex flex-col pl-4">
+        <Heading
+          type="h2"
+          label={title}
+          color="white"
+          className="mt-2 h5 sm:h2"
+        />
         <section className="mt-2 w-full text-center">
           <Button onClick={onClick}>
-            <Paragraph type="p2" label="Дэлгэрэнгүй" color="white" />
+            <Paragraph
+              type="p3"
+              label="Дэлгэрэнгүй"
+              className="sm:p2"
+              color="white"
+            />
             <ArrowDroprightCircle
               className="ml-2"
               width={21}

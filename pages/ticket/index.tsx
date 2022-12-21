@@ -33,7 +33,7 @@ function Ticket() {
             startTime={data?.showtime?.startTime || ""}
             thumbnailImage={data?.showtime.movie.poster}
           />
-          <section className=" max-w-[30.125rem]">
+          <section className="max-w-[30.125rem] mt-4 sm:mt-0">
             {data?.showtime.prices.map((price) => {
               const ADULT_COUNT =
                 (ticket && ticket[price.floorNumber]?.ADULT) || 0;
@@ -98,7 +98,7 @@ function Ticket() {
                   onClick={() =>
                     router.push(`/movies/${data?.showtime.movie.id}`)
                   }
-                  className="w-44 red-lg"
+                  className="w-44 red-lg mr-4"
                 >
                   <Paragraph label="Буцах" className="my-1" />
                 </Button>

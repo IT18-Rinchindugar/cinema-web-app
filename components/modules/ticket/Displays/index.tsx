@@ -17,13 +17,13 @@ type DisplayType = {
 function Display(props: DisplayType) {
   const { selectSeat, onChange, seats } = props;
   return (
-    <section>
+    <section className="w-full">
       <section className="flex justify-center w-full">
         <figure className="!w-[38rem]">
           <Image src={DisplayImage} width={608} alt="" />
         </figure>
       </section>
-      <section className="mt-6">
+      <section className="mt-6 overflow-auto">
         {seats &&
           seats.map((seat, index) => (
             <TicketSeat

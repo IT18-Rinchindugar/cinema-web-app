@@ -65,7 +65,7 @@ function TicketNumber() {
             <section className="bg-green w-28 rounded-2xl text-center">
               <Heading label="Лоож" type="h2" className="p-1" />
             </section>
-            <section className="flex justify-center mt-4">
+            <section className="w-full mt-4">
               {data?.seats?.Лоож && data?.seats?.Лоож.length > 0 && (
                 <LoogDisplay
                   selectSeat={selectSeats}
@@ -120,10 +120,10 @@ function TicketNumber() {
                 </section>
               ))}
           </section>
-          <section className="my-10">
+          <section className="my-10 mx-10 flex">
             <Button
               onClick={() => router.push("/ticket")}
-              className="w-44 red-lg"
+              className="w-40 red-lg mr-4 sm:mr-8"
             >
               <Paragraph label="Буцах" className="my-1" />
             </Button>
@@ -133,7 +133,7 @@ function TicketNumber() {
               onClick={() => {
                 router.push("/payment");
               }}
-              className="w-44 ml-8"
+              className="w-40"
             >
               <Paragraph label="Үргэлжлүүлэх" className="my-1" />
             </Button>

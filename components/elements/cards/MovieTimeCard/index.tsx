@@ -37,7 +37,12 @@ function MovieTimeCard(props: MovieTimeCardType) {
             alt="thumbnail image"
           />
           {!!title && (
-            <Heading label={title} type="h3" color="white" className="mt-4" />
+            <Heading
+              label={title}
+              type="h3"
+              color="white"
+              className="mt-4 h5 sm:h3"
+            />
           )}
         </figure>
         <section className="ml-10 flex flex-col">

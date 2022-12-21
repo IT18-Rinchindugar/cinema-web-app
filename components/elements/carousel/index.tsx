@@ -3,8 +3,10 @@ import Image from "next/image";
 import slide from "assets/images/slide01.jpg";
 import { Carousel } from "react-responsive-carousel";
 import { ArrowNext, ArrowPrev } from "@/components/elements/icons";
+import { useMinWidth } from "lib/hooks";
 
 function CarouselX() {
+  const { sm } = useMinWidth();
   return (
     <Carousel
       selectedItem={1}
@@ -14,7 +16,12 @@ function CarouselX() {
             className="absolute top-[40%] left-10 z-50"
             onClick={clickHandler}
           >
-            <ArrowPrev width={36} height={60} fill="#fff" opacity={0.5} />
+            <ArrowPrev
+              width={!sm ? 25 : 36}
+              height={!sm ? 40 : 60}
+              fill="#fff"
+              opacity={0.5}
+            />
           </button>
         )
       }
@@ -24,7 +31,14 @@ function CarouselX() {
             className="absolute top-[40%] right-10 z-50"
             onClick={clickHandler}
           >
-            <ArrowNext width={36} height={60} fill="#fff" opacity={0.5} />
+            <section>
+              <ArrowNext
+                width={!sm ? 25 : 36}
+                height={!sm ? 40 : 60}
+                fill="#fff"
+                opacity={0.5}
+              />
+            </section>
           </button>
         )
       }
@@ -32,14 +46,14 @@ function CarouselX() {
       centerMode
       showStatus={false}
     >
-      <div className="mr-4 h-full">
-        <Image src={slide} alt={""} />
-      </div>
-      <div className="mx-4 h-full">
+      <div className="mr-1 lg:mr-4 h-[14rem] lg:h-full">
         <Image className="h-full" src={slide} alt={""} />
       </div>
-      <div className="ml-4 h-full">
-        <Image src={slide} alt={""} />
+      <div className="mx-1 lg:mx-2 h-[14rem] lg:h-full">
+        <Image className="h-full" src={slide} alt={""} />
+      </div>
+      <div className="ml-1 lg:ml-4 h-[14rem] lg:h-full">
+        <Image className="h-full" src={slide} alt={""} />
       </div>
     </Carousel>
   );

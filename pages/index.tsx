@@ -20,8 +20,13 @@ export default function Home() {
       <CarouselX />
       <Container>
         <section className="w-full text-center">
-          <Button className="core-lg w-[21.5rem]">
-            <Heading label="МАНАЙ ТЕАТРТ" type="h3" color="white" />
+          <Button className="core-lg sm:w-[21.5rem]">
+            <Heading
+              label="МАНАЙ ТЕАТРТ"
+              type="h3"
+              className="px-2"
+              color="white"
+            />
           </Button>
         </section>
         <section className="mt-6">
@@ -33,13 +38,10 @@ export default function Home() {
             color="white"
           />
         </section>
-        <section className="mt-11 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-12">
+        <section className="mt-11 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-12">
           {showingMovies &&
             showingMovies.map((movie) => (
-              <section
-                className="flex justify-center items-center"
-                key={movie.id}
-              >
+              <section key={movie.id}>
                 <MovieCard
                   name={movie.name}
                   thumbnailImage={movie.poster}
@@ -50,17 +52,19 @@ export default function Home() {
         </section>
         <section className="w-full mt-14">
           <section className="text-center">
-            <Button className="core-lg w-[21.5rem]">
-              <Heading label="ТУН УДАХГҮЙ" type="h3" color="white" />
+            <Button className="core-lg sm:w-[21.5rem]">
+              <Heading
+                label="ТУН УДАХГҮЙ"
+                type="h3"
+                className="px-2"
+                color="white"
+              />
             </Button>
           </section>
-          <section className="mt-11 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-12">
+          <section className="mt-11 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-12">
             {upcomingMovies &&
               upcomingMovies.map((movie) => (
-                <section
-                  className="flex justify-center items-center"
-                  key={movie.id}
-                >
+                <section className="flex" key={movie.id}>
                   <MovieComingCoonCard
                     name={movie.name}
                     thumbnailImage="https://www.urgoo.mn/Files/FilmPosterGraphic/HO00001106.jpg"
@@ -74,8 +78,13 @@ export default function Home() {
         {/* price-section */}
         <section className="w-full mt-14">
           <section className="text-center">
-            <Button className="core-lg w-[21.5rem]">
-              <Heading label="ҮНЭ, УРАМШУУЛАЛ" type="h3" color="white" />
+            <Button className="core-lg sm:w-[21.5rem]">
+              <Heading
+                label="ҮНЭ, УРАМШУУЛАЛ"
+                type="h3"
+                className="px-2"
+                color="white"
+              />
             </Button>
           </section>
           <section className="mt-11 w-full flex justify-center">
@@ -86,12 +95,18 @@ export default function Home() {
                 <PriceTable label="Лоож" />
               </section>
               <section>
-                <PriceTable label="Том хүн /16-с дээш нас/" className="px-6" />
+                <PriceTable
+                  label="Том хүн /16-с дээш нас/"
+                  className="px-6 !p-1 sm:!h3 sm:!p-[0.8rem] md:!h1 md:!p-3.5"
+                />
                 <PriceTable label="10,000₮" />
                 <PriceTable label="12,000₮" />
               </section>
               <section>
-                <PriceTable label="Хүүхэд /4-15 нас/" />
+                <PriceTable
+                  label="Хүүхэд /4-15 нас/"
+                  className="!p-1 sm:!p-3.5"
+                />
                 <PriceTable label="5000₮" />
                 <PriceTable label="7000₮" />
               </section>
@@ -101,8 +116,13 @@ export default function Home() {
         {/* Article-section */}
         <section className="w-full mt-14">
           <section className="text-center">
-            <Button className="core-lg w-[21.5rem]">
-              <Heading label="МЭДЭЭ, МЭДЭЭЛЭЛ" type="h3" color="white" />
+            <Button className="core-lg sm:w-[21.5rem]">
+              <Heading
+                label="МЭДЭЭ, МЭДЭЭЛЭЛ"
+                className="px-2"
+                type="h3"
+                color="white"
+              />
             </Button>
           </section>
           <section className="mt-11 w-full grid grid-cols-1 md:grid-cols-2 gap-10 rounded-lg overflow-hidden">

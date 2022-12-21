@@ -35,8 +35,13 @@ function MovieComingCoonCard(props: MovieComingCoonCardType) {
           className="cursor-pointer"
         />
       </figure>
-      <Heading type="h2" label={name} color="white" className="mt-2" />
-      <Heading type="h2" label={`${startDate} - аас`} color="white" />
+      <Heading type="h2" label={name} color="white" className="mt-2 h5 sm:h2" />
+      <Heading
+        type="h2"
+        label={`${startDate} - аас`}
+        color="white"
+        className="h5 sm:h2"
+      />
     </section>
   );
 }

@@ -62,7 +62,7 @@ function Payment() {
         >
           {({ values, errors, touched, handleChange, handleSubmit }) => (
             <form onSubmit={handleSubmit}>
-              <section className="mt-11 lg:flex lg:h-screen-60 w-full justify-center">
+              <section className="mt-11 flex flex-col lg:flex-row lg:h-screen-60 w-full justify-center items-center">
                 <section className="max-w-[30.125rem]">
                   <section className={styles.inputContainer}>
                     <label className="text-white">Таны нэр:</label>
@@ -122,19 +122,19 @@ function Payment() {
                 <div className="w-0.5 h-2/4 mt-8 mx-16 bg-grey rounded" />
                 <section className="flex flex-col pt-8 items-center">
                   <Image src={Qpay} width={180} height={60} alt="" />
-                  <section className="w-full text-center mt-8">
+                  <section className="w-full flex flex-col justify-center items-center text-center mt-8">
                     <Heading label="Нийт дүн" />
-                    <div className="h-0.5 w-full mx-4 my-4  bg-grey rounded" />
+                    <div className="h-0.5 w-3/4 mx-4 my-4 bg-grey rounded" />
                     <Heading label={`${priceT(`${ticketTotalPrice}`)}₮`} />
                   </section>
                   <section className="mt-10 flex justify-between">
                     <Button
                       onClick={() => router.push("/movieseat")}
-                      className="w-44 red-lg"
+                      className="w-40 red-lg"
                     >
                       <Paragraph label="Буцах" className="my-1" />
                     </Button>
-                    <Button type="submit" className="w-44 ml-4">
+                    <Button type="submit" className="w-40 ml-4">
                       <Paragraph label="Үргэлжлүүлэх" className="my-1" />
                     </Button>
                   </section>
