@@ -2,10 +2,8 @@ import Container from "@/components/elements/container";
 import { Location, Mail, PhoneSquareAlt } from "@/components/elements/icons";
 import { Heading } from "@/components/elements/typography";
 import Colors from "constants/Colors";
-import { useRouter } from "next/router";
 
 export default function Contact() {
-  const router = useRouter();
   return (
     <section>
       <Container>

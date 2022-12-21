@@ -13,7 +13,7 @@ function Navbar() {
     },
     {
       label: "Мэдээ, мэдээлэл",
-      path: "/news",
+      path: "/articles",
     },
     {
       label: "Захиалах",

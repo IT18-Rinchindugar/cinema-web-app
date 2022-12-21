@@ -12,7 +12,7 @@ function Footer() {
       <Container>
         <section className="sm:flex h-[4.5rem]">
           <div className="w-full sm:w-2/3 flex justify-between sm:justify-start">
-            <Link href="/">
+            <Link href="/articles">
               <Heading
                 type="h4"
                 label="Мэдээ, мэдээлэл"
