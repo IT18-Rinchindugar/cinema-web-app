@@ -1,26 +1,49 @@
-import React, { useState } from "react";
+import React, { useContext } from "react";
 import Container from "@/components/elements/container";
 import { Heading, Paragraph } from "@/components/elements/typography";
 import Display from "@/components/modules/ticket/Displays";
-import LoogDisplay from "@/components/modules/ticket/Displays/Loog";
 import Button from "@/components/elements/buttons";
 import { useRouter } from "next/router";
-
+import { MovieSeatContext } from "context";
+import LoogDisplay from "@/components/modules/ticket/Displays/Loog";
 function TicketNumber() {
-  const available = 5;
-  const [selectSeat, setSelectSeat] = useState<string[]>([]);
+  const { ticket, data, ticketCount, selectSeats, onChangeSeats } =
+    useContext(MovieSeatContext);
   const router = useRouter();
+  const onChange = (type: string, seatId: string) => {
+    if (ticket[type]?.ADULT) {
+      var filtered = selectSeats.filter(function (d) {
+        return d.age === "ADULT" && d.type === type;
+      });
+      let isSeat = selectSeats.findIndex((seat) => seat.seatId === seatId);
 
-  const onChange = (seatId: string) => {
-    const index = selectSeat.indexOf(seatId);
-    if (index === -1) {
-      if (selectSeat.length < available) {
-        setSelectSeat([...selectSeat, seatId]);
+      if (filtered.length !== (ticket[type].ADULT || 0) || isSeat !== -1) {
+        if (isSeat !== -1) {
+          selectSeats.splice(isSeat, 1);
+          onChangeSeats([...selectSeats]);
+          return;
+        }
+        onChangeSeats([...selectSeats, { age: "ADULT", seatId, type }]);
+        return;
       }
-      return;
     }
-    selectSeat.splice(index, 1);
-    setSelectSeat([...selectSeat]);
+
+    if (ticket[type]?.CHILD) {
+      var filtered = selectSeats.filter(function (d) {
+        return d.age === "CHILD" && d.type === type;
+      });
+      let isSeat = selectSeats.findIndex((seat) => seat.seatId === seatId);
+
+      if (filtered.length !== (ticket[type].CHILD || 0) || isSeat !== -1) {
+        if (isSeat !== -1) {
+          selectSeats.splice(isSeat, 1);
+          onChangeSeats([...selectSeats]);
+          return;
+        }
+        onChangeSeats([...selectSeats, { age: "CHILD", seatId, type }]);
+        return;
+      }
+    }
   };
 
   return (
@@ -31,13 +54,25 @@ function TicketNumber() {
           <div className="w-full mt-2 h-0.5 bg-grey rounded" />
         </section>
         <section className="mt-11">
-          <Display selectSeat={selectSeat} onChange={onChange} />
+          {data?.seats && (
+            <Display
+              selectSeat={selectSeats}
+              seats={data?.seats.Энгийн}
+              onChange={(seatId) => onChange("normal", seatId)}
+            />
+          )}
           <section className="mt-10 w-full flex flex-col items-center">
             <section className="bg-green w-28 rounded-2xl text-center">
               <Heading label="Лоож" type="h2" className="p-1" />
             </section>
             <section className="flex justify-center mt-4">
-              <LoogDisplay selectSeat={selectSeat} onChange={onChange} />
+              {data?.seats?.Лоож && data?.seats?.Лоож.length > 0 && (
+                <LoogDisplay
+                  selectSeat={selectSeats}
+                  seats={data?.seats?.Лоож || []}
+                  onChange={(seatId) => onChange("lodge", seatId)}
+                />
+              )}
             </section>
           </section>
         </section>
@@ -65,6 +100,26 @@ function TicketNumber() {
               <Paragraph type="p3" label="Зарагдсан суудал" />
             </section>
           </section>
+          <section className="mt-6 flex">
+            {ticket &&
+              Object.keys(ticket).map((t, index) => (
+                <section
+                  key={index}
+                  className="p-4 border mr-5 rounded border-color-1"
+                >
+                  <Heading
+                    label={t === "normal" ? " Энгийн" : "Лоож"}
+                    className="mb-1"
+                  />
+                  <Paragraph
+                    label={`Том хүн: ${ticket[t]?.ADULT || 0} суудал`}
+                  />
+                  <Paragraph
+                    label={`Хүүхэд: ${ticket[t]?.CHILD || 0} суудал`}
+                  />
+                </section>
+              ))}
+          </section>
           <section className="my-10">
             <Button
               onClick={() => router.push("/ticket")}
@@ -73,9 +128,11 @@ function TicketNumber() {
               <Paragraph label="Буцах" className="my-1" />
             </Button>
             <Button
-              disabled={available !== selectSeat.length}
-              bgColor={available !== selectSeat.length ? "grey" : "green"}
-              onClick={() => router.push("/payment")}
+              disabled={ticketCount !== selectSeats.length}
+              bgColor={ticketCount !== selectSeats.length ? "grey" : "green"}
+              onClick={() => {
+                router.push("/payment");
+              }}
               className="w-44 ml-8"
             >
               <Paragraph label="Үргэлжлүүлэх" className="my-1" />

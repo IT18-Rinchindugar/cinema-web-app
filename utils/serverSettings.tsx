@@ -13,6 +13,12 @@ const SERVER_SETTINGS = {
   getMovies: {
     url: "movies",
   },
+  getShowTimes: {
+    url: "showtimes",
+  },
+  getBookings: {
+    url: "bookings",
+  },
 };
 
 export default SERVER_SETTINGS;

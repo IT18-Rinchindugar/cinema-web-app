@@ -7,7 +7,7 @@ import BrandLogo from "assets/images/brand.svg";
 
 function Footer() {
   return (
-    <footer>
+    <footer className="mt-10">
       <Container>
         <section className="flex h-[4.5rem]">
           <div className="w-2/3 flex">

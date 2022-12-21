@@ -2,14 +2,19 @@ import Image from "next/image";
 import React from "react";
 import imageResizer, { imageLoader } from "utils/imageResizer";
 import { Heading, Paragraph } from "@/components/elements/typography";
+import moment from "moment";
 
 type MovieDetailCardType = {
+  name: string;
+  startTime: string;
   className?: string;
   thumbnailImage?: string;
 };
 
 function MovieDetailCard(props: MovieDetailCardType) {
   const {
+    name,
+    startTime,
     className,
     thumbnailImage = "https://www.urgoo.mn/Files/FilmPosterGraphic/HO00001106.jpg",
   } = props;
@@ -29,11 +34,11 @@ function MovieDetailCard(props: MovieDetailCardType) {
       </figure>
       <section className="ml-10 flex flex-col w-full text-left">
         <Paragraph type="p1" label="Үзвэрийн нэр:" className="mt-8" />
-        <Heading type="h1" label="Black Adam" />
+        <Heading type="h1" label={name} />
         <Paragraph type="p1" label="Огноо:" className="mt-8" />
-        <Heading type="h1" label="2022.11.24" />
+        <Heading type="h1" label={moment(startTime).format("YYYY.MM.DD")} />
         <Paragraph type="p1" label="Цаг:" className="mt-8" />
-        <Heading type="h1" label="15:30" />
+        <Heading type="h1" label={moment(startTime).format("HH:mm")} />
       </section>
     </section>
   );

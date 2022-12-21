@@ -1,3 +1,3 @@
-import { MovieContext } from "./movieContext";
+import { MovieSeatContext } from "./movieSeatContext";
 
-export { MovieContext };
+export { MovieSeatContext };

@@ -34,7 +34,13 @@ function Navbar() {
         <div className="flex items-center h-24">
           <div className="w-2/6 items-center">
             <Link href="/">
-              <Logo className="mt-8" width={386} height={142} />
+              <Image
+                src="/logo.png"
+                className="mt-8"
+                width={386}
+                height={142}
+                alt=""
+              />
             </Link>
           </div>
           <div className={`flex align-center justify-center w-4/6`}>

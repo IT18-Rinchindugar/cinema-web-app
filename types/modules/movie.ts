@@ -1,5 +1,3 @@
-import { type } from "os";
-
 export type MovieType = {
   id: number;
   name: string;
@@ -15,30 +13,24 @@ export type MovieType = {
 export type PriceAgeType = "ADULT" | "CHILD";
 
 export type PriceType = {
-  Энгийн: {
-    ADULT: number;
-    CHILD: number;
-  };
-  Лоож: {
-    ADULT: number;
-    CHILD: number;
-  };
+  floorName: string;
+  floorNumber: string;
+  ADULT: number;
+  CHILD: number;
 };
-
-export type ScreenFloorType = "Энгийн" | "Лоож";
 
 export type ScreenType = {
   id: number;
   number: string;
   capacity: number;
   type: string;
-  floors: ScreenFloorType[];
+  floors: string[];
 };
 
 export type ShowTimeType = {
   id: number;
   startTime: string;
-  prices: PriceType;
+  prices: PriceType[];
   screen: ScreenType;
 };
 
@@ -53,4 +45,22 @@ export type MovieDetailType = {
   description: string;
   createdAt: string;
   showtimes: ShowTimeType[];
+};
+
+export type SeatDetailType = {
+  id: string;
+  seatName: string;
+  isAvailable: boolean;
+};
+
+export type SeatType = {
+  [key in string]: SeatDetailType[][];
+};
+
+export type MovieShowTimeDetailType = {
+  showtime: ShowTimeType & {
+    movie: MovieType;
+  };
+  seats: SeatType;
+  bookedSeats: SeatDetailType[];
 };

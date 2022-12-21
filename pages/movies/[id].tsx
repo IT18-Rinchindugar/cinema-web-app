@@ -1,10 +1,12 @@
 import MovieTimeCard from "@/components/elements/cards/MovieTimeCard";
 import Container from "@/components/elements/container";
 import { Heading } from "@/components/elements/typography";
+import { MovieSeatContext } from "context";
 import { useMoviesById } from "hooks/movies";
 import moment from "moment";
 import { useRouter } from "next/router";
-import React from "react";
+import React, { useContext } from "react";
+import { useEffect } from "react";
 import movieData from "../../data/movie.json";
 
 export const getServerSideProps = async (props: any) => {
@@ -16,6 +18,7 @@ export const getServerSideProps = async (props: any) => {
 
 function MovieDetail(props: any) {
   const { movieId } = props;
+  const { onShowTime } = useContext(MovieSeatContext);
   const router = useRouter();
   const { data, loading } = useMoviesById(movieId);
   return (
@@ -30,10 +33,11 @@ function MovieDetail(props: any) {
             <section className="flex justify-center items-center" key={data.id}>
               <MovieTimeCard
                 thumbnailImage={data.poster}
-                onOrder={() => router.push("/ticket")}
-                times={data?.showtimes?.map((showtime) =>
-                  moment(showtime.startTime).format("hh:mm")
-                )}
+                onOrder={(showtimeId: number) => {
+                  onShowTime(showtimeId);
+                  router.push("/ticket");
+                }}
+                times={data.showtimes}
                 title={data.name}
               />
             </section>
