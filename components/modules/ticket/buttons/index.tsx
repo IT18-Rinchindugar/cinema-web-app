@@ -18,15 +18,17 @@ function SeatNumberButton(props: SeatNumberButtonType) {
   } = props;
 
   return (
-    <button
-      className={`border text-white w-[1.625rem] h-[1.625rem] rounded-lg mr-2.5 ${
-        disabled && "bg-primary border-none"
-      } ${selected && "bg-green border-none"} ${className}`}
-      disabled={disabled}
-      onClick={onClick}
-    >
-      {seatNumber}
-    </button>
+    <section>
+      <button
+        className={`border text-white !w-[1.625rem] !h-[1.625rem] rounded-lg mr-2.5 ${
+          disabled && "bg-primary border-none"
+        } ${selected && "bg-green border-none"} ${className}`}
+        disabled={disabled}
+        onClick={onClick}
+      >
+        {seatNumber}
+      </button>
+    </section>
   );
 }
 

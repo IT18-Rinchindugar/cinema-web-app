@@ -18,12 +18,14 @@ function LoogDisplay(props: DisplayType) {
   const { selectSeat, onChange, seats } = props;
   return (
     <section className="w-full">
-      <section className="flex justify-center w-full">
-        <figure className="!w-[38rem]">
-          <Image src={DisplayImage} width={608} alt="" />
-        </figure>
-      </section>
       <section className="mt-6 overflow-auto">
+        <section className="w-full flex ml-72">
+          <section className="flex justify-center mb-6">
+            <figure className="!w-[38rem]">
+              <Image src={DisplayImage} width={608} alt="" />
+            </figure>
+          </section>
+        </section>
         {seats &&
           seats.map((seat, index) => (
             <TicketSeat
