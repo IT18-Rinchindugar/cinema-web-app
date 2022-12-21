@@ -4,6 +4,7 @@ import { PhoneSquareAlt } from "@/components/elements/icons";
 import { Heading, Paragraph } from "@/components/elements/typography";
 import Colors from "constants/Colors";
 import BrandLogo from "assets/images/brand.svg";
+import Link from "next/link";
 
 function Footer() {
   return (
@@ -11,24 +12,30 @@ function Footer() {
       <Container>
         <section className="sm:flex h-[4.5rem]">
           <div className="w-full sm:w-2/3 flex justify-between sm:justify-start">
-            <Heading
-              type="h4"
-              label="Мэдээ, мэдээлэл"
-              color="white"
-              className="sm:uppercase hover:text-primary mr-4 sm:mr-10 leading-3 text-[12px] sm:h4"
-            />
-            <Heading
-              label="Бидний тухай"
-              type="h4"
-              color="white"
-              className="sm:uppercase hover:text-primary mr-4 sm:mr-10 leading-3 text-[12px] sm:h4"
-            />
-            <Heading
-              label="Холбоо барих"
-              type="h4"
-              color="white"
-              className="sm:uppercase hover:text-primary mr-4 sm:mr-10 leading-3 text-[12px]  sm:h4"
-            />
+            <Link href="/">
+              <Heading
+                type="h4"
+                label="Мэдээ, мэдээлэл"
+                color="white"
+                className="sm:uppercase hover:text-primary mr-4 sm:mr-10 leading-3 text-[12px] sm:h4"
+              />
+            </Link>
+            <Link href="/about">
+              <Heading
+                label="Бидний тухай"
+                type="h4"
+                color="white"
+                className="sm:uppercase hover:text-primary mr-4 sm:mr-10 leading-3 text-[12px] sm:h4"
+              />
+            </Link>
+            <Link href="/contact">
+              <Heading
+                label="Холбоо барих"
+                type="h4"
+                color="white"
+                className="sm:uppercase hover:text-primary mr-4 sm:mr-10 leading-3 text-[12px]  sm:h4"
+              />
+            </Link>
           </div>
           <div
             className={`flex w-full justify-center items-center sm:items-start sm:justify-end sm:w-1/3  mt-4 sm:mt-0`}
