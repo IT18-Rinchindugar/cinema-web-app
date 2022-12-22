@@ -1,0 +1,11 @@
+---
+- name: Deploy ticket web app to production
+  hosts: ticket_web_app
+  vars:
+    ansistrano_deploy_from: "{{ playbook_dir }}/deployment_artifact.tar.gz"
+    ansistrano_deploy_to: "/var/www/ticket-web-app"
+    ansistrano_keep_releases: 3
+    ansistrano_deploy_via: "copy_unarchive"
+    ansistrano_allow_anonymous_stats: false
+  roles:
+    - { role: ansistrano.deploy }

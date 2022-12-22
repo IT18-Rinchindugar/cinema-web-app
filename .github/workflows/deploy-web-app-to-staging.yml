@@ -1,0 +1,39 @@
+name: deploy-web-app-to-prod
+on:
+  workflow_dispatch:
+jobs:
+  setup:
+    runs-on: ubuntu-20.04
+    steps:
+      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+      - uses: actions/checkout@v2
+      - uses: actions/setup-node@v2
+        with:
+          node-version: '16'
+      - uses: actions/setup-python@v2
+        with:
+          python-version: '3.5'
+      - name: Install SSH Key
+        uses: shimataro/ssh-key-action@v2
+        with:
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          known_hosts: 'dummy-hosts-key'
+      - name: Adding Known Hosts
+        run: ssh-keyscan -H 103.168.56.33 > ~/.ssh/known_hosts
+      - name: Install ansible
+        run: pip install ansible==2.9.9
+      - name: Install ansible ansistrano
+        run: ansible-galaxy install ansistrano.deploy ansistrano.rollback
+      - name: Deploy
+        run: |
+          yarn install
+          git clone --branch master --single-branch git@github.com:tulga/ticket-secret.git deployment-secrets
+          cp deployment-secrets/web-app/.env .env
+          export DEPLOYMENT_VERSION=$GITHUB_REF
+          echo "Deployment Version >>> $DEPLOYMENT_VERSION"
+          export COMMIT=`git rev-parse HEAD`
+          bash scripts/build_artifact
+          cp "$COMMIT".tar.gz ./deployment
+          cd deployment
+          sed -i s/deployment_artifact/"$COMMIT"/g deploy.yml
+          ansible-playbook -i ./hosts deploy.yml

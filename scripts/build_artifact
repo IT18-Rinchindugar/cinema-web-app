@@ -1,0 +1,27 @@
+#! /bin/bash
+
+set -e # exit if any commands returns a non-zero exit code.
+
+cd "$(dirname "$0")/.."
+
+## Build frontend assets
+echo 'Building assets...'
+yarn build
+echo 'Frontend assets has been built !'
+
+## Build binary
+echo 'Building deployment artifact...'
+tar \
+    -czf $(git rev-parse HEAD).tar.gz \
+    .next \
+    node_modules \
+    public \
+    next.config.js \
+    tailwind.config.js \
+    tsconfig.json \
+    postcss.config.js \
+    .env \
+    package.json \
+    yarn.lock
+
+echo 'Deployment artifact has been built successfully !'

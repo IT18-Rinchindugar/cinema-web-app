@@ -1,0 +1,7 @@
+- name: Send notification message via Slack
+  slack:
+    token: 'asdfsdf'
+    channel: 'tech-notif'
+    color: good
+    msg: "[ticket_web_app] Deployment *{{ lookup('env', 'DEPLOYMENT_VERSION') }}* completed!"
+  delegate_to: localhost
