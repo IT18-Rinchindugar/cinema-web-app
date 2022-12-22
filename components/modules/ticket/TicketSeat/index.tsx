@@ -3,6 +3,7 @@ import SeatNumberButton from "@/components/modules/ticket/buttons";
 import { PriceAgeType, SeatDetailType } from "@/types/modules/movie";
 import { useContext } from "react";
 import { MovieSeatContext } from "context";
+import { Heading } from "@/components/elements/typography";
 
 type SeatType = {
   age: PriceAgeType;
@@ -12,17 +13,24 @@ type SeatType = {
 type TicketSeatType = {
   selectSeat: SeatType[];
   seats: SeatDetailType[];
+  rowNum: number;
   className?: string;
   onSelectSeat: (seatId: string) => void;
 };
 
 function TicketSeat(props: TicketSeatType) {
   const { data } = useContext(MovieSeatContext);
-  const { onSelectSeat, className, seats, selectSeat } = props;
+  const { onSelectSeat, className, seats, selectSeat, rowNum } = props;
   return (
     <section
-      className={`mb-2.5 w-full scroll-smooth flex justify-start ${className}`}
+      className={`mb-2.5 w-full scroll-smooth flex justify-start pl-8 ${className}`}
     >
+      <Heading
+        type="h3"
+        color="green"
+        label={`${rowNum}-`}
+        className="mr-8 absolute left-3"
+      />
       {seats &&
         seats.map((col) => (
           <SeatNumberButton

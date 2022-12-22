@@ -3,6 +3,7 @@ import DisplayImage from "assets/images/display.png";
 import TicketSeat from "../TicketSeat";
 import Image from "next/image";
 import { PriceAgeType, SeatDetailType } from "@/types/modules/movie";
+import { Heading } from "@/components/elements/typography";
 type SeatType = {
   age: PriceAgeType;
   seatId: string;
@@ -20,6 +21,12 @@ function Display(props: DisplayType) {
     <section className="w-full">
       <section className="mt-6 overflow-auto">
         <section className="w-full flex ml-[23rem]">
+          <Heading
+            type="h3"
+            label="Эгнээ"
+            className="absolute left-3"
+            color="green"
+          />
           <section className="flex justify-center mb-6">
             <figure className="!w-[38rem]">
               <Image src={DisplayImage} width={608} alt="" />
@@ -31,6 +38,7 @@ function Display(props: DisplayType) {
             <TicketSeat
               selectSeat={selectSeat}
               key={index}
+              rowNum={index + 1}
               onSelectSeat={onChange}
               seats={seat}
               className="w-[68.75rem]"
