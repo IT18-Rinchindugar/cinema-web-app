@@ -83,36 +83,38 @@ export function MovieSeatContextProvider({
     count: number,
     price: number
   ) => {
+    const convertPrice = Number(price);
+    const convertCount = Number(count);
     if (ticket[floor]) {
       let a = ticket[floor][age];
       if (a) {
-        if (a > count) {
-          setTicketTotalPrice(ticketTotalPrice - price);
+        if (a > convertCount) {
+          setTicketTotalPrice(ticketTotalPrice - convertPrice);
         } else {
-          setTicketTotalPrice(price + ticketTotalPrice);
+          setTicketTotalPrice(convertPrice + ticketTotalPrice);
         }
       } else {
-        setTicketTotalPrice(price + ticketTotalPrice);
+        setTicketTotalPrice(convertPrice + ticketTotalPrice);
       }
-      ticket[floor][age] = count;
+      ticket[floor][age] = convertCount;
       setTicket(ticket);
       return;
     }
 
     if (age === "ADULT") {
       ticket[floor] = {
-        ADULT: count,
+        ADULT: convertCount,
       };
-      setTicketTotalPrice(count * price + ticketTotalPrice);
+      setTicketTotalPrice(convertCount * convertPrice + ticketTotalPrice);
       setTicket(ticket);
       return;
     }
 
     if (age === "CHILD") {
       ticket[floor] = {
-        CHILD: count,
+        CHILD: convertCount,
       };
-      setTicketTotalPrice(count * price + ticketTotalPrice);
+      setTicketTotalPrice(convertCount * convertPrice + ticketTotalPrice);
       setTicket(ticket);
       return;
     }
