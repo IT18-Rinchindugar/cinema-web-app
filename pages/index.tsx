@@ -79,7 +79,7 @@ export default function Home() {
                 <section className="flex" key={movie.id}>
                   <MovieComingCoonCard
                     name={movie.name}
-                    thumbnailImage="https://www.urgoo.mn/Files/FilmPosterGraphic/HO00001106.jpg"
+                    thumbnailImage={movie.poster}
                     startDate={moment(movie.releaseDate).format("YYYY.MM.DD")}
                     onOrder={() => router.push(`/movies/${movie.id}`)}
                   />
