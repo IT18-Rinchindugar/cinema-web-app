@@ -29,7 +29,7 @@ function MovieDetail(props: any) {
           <div className="w-full mt-2 h-0.5 bg-grey rounded" />
         </section>
         {data && (
-          <section className="mt-11 h-screen-40">
+          <section className="mt-11">
             <section className="flex justify-center items-center" key={data.id}>
               <MovieTimeCard
                 thumbnailImage={data.poster}

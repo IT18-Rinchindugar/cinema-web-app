@@ -8,16 +8,17 @@ import slide from "assets/images/slide01.jpg";
 type ArticleCardType = {
   thumbnail?: string;
   title: string;
+  onClick: () => void;
 };
 
 function ArticleCard(props: ArticleCardType) {
-  const { thumbnail = slide, title } = props;
+  const { thumbnail = slide, title, onClick } = props;
   return (
     <section className="bg-[#343434] rounded-xl p-4">
       <Image height={374} className="rounded-xl" src={thumbnail} alt={""} />
       <Paragraph className="mt-3" type="p2" label={title} />
       <section className="mt-2 w-full text-right">
-        <Button onClick={() => {}}>
+        <Button onClick={onClick}>
           <Paragraph
             type="p3"
             label="Дэлгэрэнгүй"

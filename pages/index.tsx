@@ -140,15 +140,15 @@ export default function Home() {
           <section className="mt-11 w-full grid grid-cols-1 md:grid-cols-2 gap-10 rounded-lg overflow-hidden">
             <ArticleLongCard
               title="Тэнүүн их говьдоо нэрээ мөнхөлж тэшүүлэн жонжиж бурханы орондоо одсон хайрт дуучин минь алтан тайз"
-              onClick={() => {}}
+              onClick={() => router.push("/articles/1")}
             />
             <ArticleLongCard
               title="Тэнүүн их говьдоо нэрээ мөнхөлж тэшүүлэн жонжиж бурханы орондоо одсон хайрт дуучин минь алтан тайз"
-              onClick={() => {}}
+              onClick={() => router.push("/articles/1")}
             />
             <ArticleLongCard
               title="Тэнүүн их говьдоо нэрээ мөнхөлж тэшүүлэн жонжиж бурханы орондоо одсон хайрт дуучин минь алтан тайз"
-              onClick={() => {}}
+              onClick={() => router.push("/articles/1")}
             />
           </section>
         </section>
