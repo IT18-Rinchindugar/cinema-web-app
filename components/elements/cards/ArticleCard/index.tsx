@@ -15,7 +15,13 @@ function ArticleCard(props: ArticleCardType) {
   const { thumbnail = slide, title, onClick } = props;
   return (
     <section className="bg-[#343434] rounded-xl p-4">
-      <Image height={374} className="rounded-xl" src={thumbnail} alt={""} />
+      <Image
+        height={374}
+        width={424}
+        className="rounded-xl"
+        src={thumbnail}
+        alt={""}
+      />
       <Paragraph className="mt-3" type="p2" label={title} />
       <section className="mt-2 w-full text-right">
         <Button onClick={onClick}>

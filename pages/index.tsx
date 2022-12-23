@@ -139,15 +139,18 @@ export default function Home() {
           </section>
           <section className="mt-11 w-full grid grid-cols-1 md:grid-cols-2 gap-10 rounded-lg overflow-hidden">
             <ArticleLongCard
-              title="Тэнүүн их говьдоо нэрээ мөнхөлж тэшүүлэн жонжиж бурханы орондоо одсон хайрт дуучин минь алтан тайз"
+              thumbnailImage="https://tengis.mn/media/tengisnew/content/2017%20onii%20kino/japan_film_festival/Japan_image01.jpg"
+              title="Япон улс нь далайгаар хүрээлэгдсэн арал улс гэдгийг бид бүхэн мэддэг билээ. Японы газар нутгийн 75% нь уулархаг бүс нутаг ..."
               onClick={() => router.push("/articles/1")}
             />
             <ArticleLongCard
-              title="Тэнүүн их говьдоо нэрээ мөнхөлж тэшүүлэн жонжиж бурханы орондоо одсон хайрт дуучин минь алтан тайз"
+              thumbnailImage="https://tengis.mn/media/tengisnew/content/UBF-2015_NEW/Media-1.jpg"
+              title='Улаанбаатар-2015" Олон улсын кино наадам 10-р сарын 07-11 ны хооронд ТЭНГИС кино театрт зохион байгуулагдах гэж байна'
               onClick={() => router.push("/articles/1")}
             />
             <ArticleLongCard
-              title="Тэнүүн их говьдоо нэрээ мөнхөлж тэшүүлэн жонжиж бурханы орондоо одсон хайрт дуучин минь алтан тайз"
+              thumbnailImage="https://tengis.mn/media/tengisnew/content/medeelel%20zurag/jessabelle1.jpg"
+              title="Хүүхэд насаа өнгөрөөсөн гэртээ Жеззабелле бүсгүй аймшигт машины ослын дараагаар ирнэ. Луйзана дахь гэрт нь харин"
               onClick={() => router.push("/articles/1")}
             />
           </section>
