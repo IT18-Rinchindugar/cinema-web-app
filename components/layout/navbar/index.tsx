@@ -32,11 +32,11 @@ function Navbar() {
   return (
     <header className="core-lg">
       <Container>
-        <div className="flex items-center h-20 lg:h-24">
+        <div className="flex items-center h-16 lg:h-24">
           <div className="w-2/6 items-center">
             <Link href="/">
-              <section className="w-[16rem] lg:w-[24rem] mt-3.5">
-                <Logo size={240} />
+              <section className="w-[18rem] lg:w-[30rem] mt-3">
+                <Logo size={350} />
               </section>
             </Link>
           </div>
