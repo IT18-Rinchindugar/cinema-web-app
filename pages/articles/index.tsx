@@ -22,8 +22,10 @@ export default function Article() {
   const fetch = async (articlePage: number) => {
     setLoading(true);
     await getArticles({
-      ...pagination,
-      page: articlePage,
+      pagination: {
+        ...pagination,
+        page: articlePage,
+      },
     })
       .then((res) => {
         setArticles(res.rows);
