@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    domains: ['www.shutterstock.com'],
+    domains: ['www.shutterstock.com', 'static.umateatr.mn'],
   },
   reactStrictMode: true,
   swcMinify: true,
