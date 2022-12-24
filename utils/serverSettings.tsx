@@ -19,6 +19,9 @@ const SERVER_SETTINGS = {
   getBookings: {
     url: "bookings",
   },
+  getArticles: {
+    url: "articles",
+  },
 };
 
 export default SERVER_SETTINGS;

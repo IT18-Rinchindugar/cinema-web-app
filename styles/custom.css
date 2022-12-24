@@ -1,0 +1,16 @@
+.parse-container {
+  color: white;
+}
+.parse-container p {
+  color: white;
+}
+
+.parse-container ul {
+  padding-left: 36px;
+  padding-right: 36px;
+}
+
+.parse-container ul li {
+  list-style-type: disc;
+  color: white;
+}

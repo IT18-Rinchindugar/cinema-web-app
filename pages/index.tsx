@@ -10,16 +10,25 @@ import moment from "moment";
 import { useMoviesNowShowing, useMoviesUpcoming } from "hooks/movies";
 import { useRouter } from "next/router";
 import "moment/locale/mn";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import uuid from "react-uuid";
 import { getDeviceToken } from "context/movieSeatContext";
+import { ArticleType } from "@/types/modules/article";
+import { getArticles } from "api/articleClient";
 
 export default function Home() {
   const router = useRouter();
+  const [articles, setArticles] = useState<ArticleType[]>([]);
   const { data: upcomingMovies } = useMoviesUpcoming();
   const { data: showingMovies } = useMoviesNowShowing();
 
+  const fetch = async () => {
+    await getArticles({ pagination: {} }).then((res) => setArticles(res.rows));
+  };
+
   useEffect(() => {
+    // Fetch Data
+    fetch();
     const deviceToken = getDeviceToken();
     if (!deviceToken) {
       const generateToken = uuid();
@@ -138,21 +147,16 @@ export default function Home() {
             </Button>
           </section>
           <section className="mt-11 w-full grid grid-cols-1 md:grid-cols-2 gap-10 rounded-lg overflow-hidden">
-            <ArticleLongCard
-              thumbnailImage="https://tengis.mn/media/tengisnew/content/2017%20onii%20kino/japan_film_festival/Japan_image01.jpg"
-              title="Япон улс нь далайгаар хүрээлэгдсэн арал улс гэдгийг бид бүхэн мэддэг билээ. Японы газар нутгийн 75% нь уулархаг бүс нутаг ..."
-              onClick={() => router.push("/articles/1")}
-            />
-            <ArticleLongCard
-              thumbnailImage="https://tengis.mn/media/tengisnew/content/UBF-2015_NEW/Media-1.jpg"
-              title='Улаанбаатар-2015" Олон улсын кино наадам 10-р сарын 07-11 ны хооронд ТЭНГИС кино театрт зохион байгуулагдах гэж байна'
-              onClick={() => router.push("/articles/1")}
-            />
-            <ArticleLongCard
-              thumbnailImage="https://tengis.mn/media/tengisnew/content/medeelel%20zurag/jessabelle1.jpg"
-              title="Хүүхэд насаа өнгөрөөсөн гэртээ Жеззабелле бүсгүй аймшигт машины ослын дараагаар ирнэ. Луйзана дахь гэрт нь харин"
-              onClick={() => router.push("/articles/1")}
-            />
+            {articles &&
+              articles.length > 0 &&
+              articles.map((article) => (
+                <ArticleLongCard
+                  key={article.id}
+                  thumbnailImage={article.image}
+                  title={article.title}
+                  onClick={() => router.push(`/articles/${article.id}`)}
+                />
+              ))}
           </section>
         </section>
       </Container>

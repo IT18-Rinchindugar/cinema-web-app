@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  images: {
+    domains: ['www.shutterstock.com'],
+  },
   reactStrictMode: true,
   swcMinify: true,
   webpack(config) {
