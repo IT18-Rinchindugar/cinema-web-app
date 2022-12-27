@@ -13,24 +13,27 @@ type ArticleLongCardType = {
   onClick: () => void;
 };
 
+const DEFAULT_IMG =
+  "https://images.pexels.com/photos/9990965/pexels-photo-9990965.jpeg";
+
 function ArticleLongCard(props: ArticleLongCardType) {
-  const {
-    onClick,
-    title,
-    className,
-    thumbnailImage = "https://images.pexels.com/photos/9990965/pexels-photo-9990965.jpeg",
-  } = props;
+  const { onClick, title, className, thumbnailImage } = props;
   return (
     <section
       className={`flex !w-full justify-between bg-[#343434] p-2 sm:p-5 rounded-lg ${className}`}
     >
       <figure className="!min-w-[8.75rem] md:!min-w-[12.75rem]">
         <Image
-          src={thumbnailImage}
+          src={thumbnailImage || DEFAULT_IMG}
           width={296}
           height={214}
           loader={imageLoader}
-          blurDataURL={imageResizer(thumbnailImage, 100, 100, 10)}
+          blurDataURL={imageResizer(
+            thumbnailImage || DEFAULT_IMG,
+            100,
+            100,
+            10
+          )}
           placeholder="blur"
           quality={100}
           alt="thumbnail image"
