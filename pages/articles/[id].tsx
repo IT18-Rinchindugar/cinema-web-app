@@ -8,6 +8,8 @@ import parse from "react-html-parser";
 import Image from "next/image";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
+import { FacebookShareButton, FacebookIcon } from "next-share";
+import Head from "next/head";
 
 export const getServerSideProps = async (props: any) => {
   const { id } = props.query;
@@ -39,6 +41,10 @@ export default function ArticleDetail(props: any) {
 
   return (
     <section>
+      <Head>
+        <title>{article?.title}</title>
+        <meta property="og:title" content={article?.title} key="title" />
+      </Head>
       <Container>
         <section className="mt-14">
           <Heading
@@ -70,6 +76,17 @@ export default function ArticleDetail(props: any) {
                 />
                 <section className="parse-container">
                   {parse(article.content)}
+                </section>
+                <section className="w-full flex justify-end">
+                  <FacebookShareButton
+                    url={`${window.location.href}`}
+                    quote={article.title}
+                  >
+                    <section className="flex items-center bg-[#4267B2] px-4 py-2 rounded">
+                      <FacebookIcon size={32} round />
+                      <Heading type="h3" label="Хуваалцах" className="ml-2" />
+                    </section>
+                  </FacebookShareButton>
                 </section>
               </section>
             )}

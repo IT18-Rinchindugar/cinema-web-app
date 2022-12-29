@@ -3,12 +3,8 @@ import Container from "@/components/elements/container";
 import { Heading } from "@/components/elements/typography";
 import { MovieSeatContext } from "context";
 import { useMoviesById } from "hooks/movies";
-import moment from "moment";
 import { useRouter } from "next/router";
 import React, { useContext } from "react";
-import { useEffect } from "react";
-import movieData from "../../data/movie.json";
-
 export const getServerSideProps = async (props: any) => {
   const { id } = props.query;
   return {
