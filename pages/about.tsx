@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export default function About() {
   return (
-    <section>
+    <section className="h-screen-60">
       <Container>
         <section className="mt-14">
           <Heading

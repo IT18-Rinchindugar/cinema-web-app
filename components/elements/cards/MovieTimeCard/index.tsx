@@ -15,23 +15,22 @@ type MovieTimeCardType = {
 };
 
 function MovieTimeCard(props: MovieTimeCardType) {
-  const {
-    onOrder,
-    className,
-    thumbnailImage = "https://www.urgoo.mn/Files/FilmPosterGraphic/HO00001106.jpg",
-    times,
-    title,
-  } = props;
+  const { onOrder, className, times, title, thumbnailImage } = props;
   return (
     <section className="max-w-[30.125rem]">
       <section className={`flex text-center ${className}`}>
         <figure className="h-45 w-full">
           <Image
-            src={thumbnailImage}
+            src={thumbnailImage || "/default.jpg"}
             width={322}
             height={480}
             loader={imageLoader}
-            blurDataURL={imageResizer(thumbnailImage, 100, 100, 10)}
+            blurDataURL={imageResizer(
+              thumbnailImage || "/default.jpg",
+              100,
+              100,
+              10
+            )}
             placeholder="blur"
             quality={100}
             alt="thumbnail image"

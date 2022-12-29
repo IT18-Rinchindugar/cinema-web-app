@@ -9,6 +9,9 @@ function CarouselX() {
   const { sm } = useMinWidth();
   return (
     <Carousel
+      autoPlay
+      infiniteLoop
+      interval={4000}
       selectedItem={1}
       renderArrowPrev={(clickHandler, hasPrev) =>
         hasPrev && (
@@ -46,13 +49,13 @@ function CarouselX() {
       centerMode
       showStatus={false}
     >
-      <div className="mr-1 lg:mr-4 h-[14rem] lg:h-full">
+      <div className="mx-1 lg:mx-4 h-[14rem] lg:h-full">
         <Image className="h-full" src={slide} alt={""} />
       </div>
       <div className="mx-1 lg:mx-2 h-[14rem] lg:h-full">
         <Image className="h-full" src={slide} alt={""} />
       </div>
-      <div className="ml-1 lg:ml-4 h-[14rem] lg:h-full">
+      <div className="mx-1 lg:mx-4 h-[14rem] lg:h-full">
         <Image className="h-full" src={slide} alt={""} />
       </div>
     </Carousel>

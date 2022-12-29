@@ -8,7 +8,7 @@ export default function Home() {
   const router = useRouter();
   const { data } = useMoviesNowShowing();
   return (
-    <section>
+    <section className={`${data && data?.length < 5 && "h-screen-60"}`}>
       <Container>
         <section className="mt-14">
           <Heading type="h2" label="Үзвэрийн цагаа сонгоно уу" color="white" />
