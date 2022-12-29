@@ -32,6 +32,7 @@ const defaultValue: MovieSeatContextType = {
   ) => null,
   onChangeSeats: (p: SeatType[]) => null,
   onLoading: (load: Boolean) => false,
+  clearData: () => null,
 };
 
 export function getData() {
@@ -60,17 +61,31 @@ export function MovieSeatContextProvider({
   const [ticketCount, setTicketCount] = useState<number>(0);
   const [selectSeats, setSelectSeats] = useState<SeatType[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
-  const onShowTime = async (showTimeId: number) => {
+
+  const clearData = () => {
     setLoading(true);
     setTicket({});
     setTicketCount(0);
     setTicketTotalPrice(0);
+    setData(null);
+    localStorage.removeItem("data");
+  };
+
+  const fetchData = async (showTimeId: number) => {
     await getShowTimeById(showTimeId)
       .then((_res) => {
         setData(_res);
         localStorage.setItem("data", JSON.stringify(_res));
       })
       .finally(() => setLoading(false));
+  };
+
+  const onShowTime = async (showTimeId: number) => {
+    setLoading(true);
+    setTicket({});
+    setTicketCount(0);
+    setTicketTotalPrice(0);
+    await fetchData(showTimeId);
   };
 
   const onChangeTicketCount = (count: number) => {
@@ -141,6 +156,7 @@ export function MovieSeatContextProvider({
       selectSeats,
       onChangeSeats,
       onLoading,
+      clearData,
     }),
     [
       data,
@@ -152,6 +168,7 @@ export function MovieSeatContextProvider({
       onChangeTicket,
       onChangeSeats,
       onLoading,
+      clearData,
     ]
   );
 

@@ -30,6 +30,7 @@ export type MovieSeatContextType = {
   ) => void;
   onChangeSeats: (p: SeatType[]) => void;
   onLoading: (load: boolean) => void;
+  clearData: () => void;
 };
 
 export type MovieSeatContextPropsType = {

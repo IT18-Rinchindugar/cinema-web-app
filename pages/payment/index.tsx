@@ -16,7 +16,7 @@ import { usePayment } from "context/paymentContext";
 
 function Payment() {
   const router = useRouter();
-  const { selectSeats, data, onLoading, ticketTotalPrice } =
+  const { selectSeats, data, onLoading, ticketTotalPrice, clearData } =
     useContext(MovieSeatContext);
   const { onBooking } = usePayment();
 
@@ -26,6 +26,7 @@ function Payment() {
       await postBooking(data.showtime.id, selectSeats, values)
         .then((res) => {
           onBooking(res);
+          clearData();
           router.push("/success");
         })
         .finally(() => onLoading(false));
