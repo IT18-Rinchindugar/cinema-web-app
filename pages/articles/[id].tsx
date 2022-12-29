@@ -64,8 +64,8 @@ export default function ArticleDetail(props: any) {
                   <Image
                     height={374}
                     width={1024}
-                    className="rounded-xl"
-                    src={article.image}
+                    className="rounded-xl max-h-96"
+                    src={article?.image || "/default.jpg"}
                     alt={""}
                   />
                 </section>
@@ -77,7 +77,7 @@ export default function ArticleDetail(props: any) {
                 <section className="parse-container">
                   {parse(article.content)}
                 </section>
-                <section className="w-full flex justify-end">
+                <section className="w-full flex justify-end mt-2">
                   <FacebookShareButton
                     url={`${window.location.href}`}
                     quote={article.title}
@@ -96,7 +96,7 @@ export default function ArticleDetail(props: any) {
               <ArticleCard
                 key={content.id}
                 onClick={() => router.push(`/articles/${content.id}`)}
-                thumbnail={content.image}
+                thumbnail={content?.image}
                 title={content.title}
               />
             ))}
