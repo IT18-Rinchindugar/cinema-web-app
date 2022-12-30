@@ -31,7 +31,7 @@ function MovieCard(props: MovieCardType) {
           quality={100}
           alt="thumbnail image"
           onClick={onOrder}
-          className="cursor-pointer h-[13.75rem] sm:h-[26rem]"
+          className="cursor-pointer h-[13.75rem] sm:h-[26rem] object-cover"
         />
       </figure>
       <Heading

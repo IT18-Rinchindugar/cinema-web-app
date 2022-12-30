@@ -12,14 +12,24 @@ type MovieTimeCardType = {
   onOrder: (showtimeId: number) => void;
   times: ShowTimeType[];
   title?: string;
+  startTime: string;
+  decription?: string;
 };
 
 function MovieTimeCard(props: MovieTimeCardType) {
-  const { onOrder, className, times, title, thumbnailImage } = props;
+  const {
+    onOrder,
+    className,
+    times,
+    title,
+    thumbnailImage,
+    startTime,
+    decription,
+  } = props;
   return (
-    <section className="max-w-[30.125rem]">
-      <section className={`flex text-center ${className}`}>
-        <figure className="h-45 w-full">
+    <section className="w-full flex justify-center">
+      <section className={`sm:flex ${className}`}>
+        <figure className="h-45 w-[332px]">
           <Image
             src={thumbnailImage || "/default.jpg"}
             width={322}
@@ -35,32 +45,54 @@ function MovieTimeCard(props: MovieTimeCardType) {
             quality={100}
             alt="thumbnail image"
           />
-          {!!title && (
-            <Heading
-              label={title}
-              type="h3"
-              color="white"
-              className="mt-4 h5 sm:h3"
-            />
-          )}
         </figure>
-        <section className="ml-10 flex flex-col">
-          {times &&
-            times.map((time) => (
-              <section key={time.id} className="mt-6">
-                <Button
-                  key={time.id}
-                  onClick={() => onOrder(time.id)}
-                  className="w-36"
-                >
-                  <Paragraph
-                    type="p1"
-                    label={moment(time.startTime).format("hh:mm")}
-                    color="white"
-                  />
-                </Button>
-              </section>
-            ))}
+        <section className="sm:ml-4 md:flex">
+          <section className="max-w-sm">
+            <section className="mr-4 flex flex-col w-full">
+              <Paragraph
+                type="p1"
+                label="Үзвэрийн нэр:"
+                className="mt-4 md:mt-8"
+              />
+              <Heading type="h1" label={title || ""} className="mt-0.5 sm:h3" />
+              <Paragraph type="p1" label="Огноо:" className="mt-4 sm:mt-8" />
+              <Heading
+                type="h1"
+                label={moment(startTime).format("YYYY.MM.DD")}
+              />
+              {!!decription && (
+                <Paragraph
+                  type="p1"
+                  label="Дэлгэрэнгүй:"
+                  className="mt-4 sm:mt-8"
+                />
+              )}
+              {!!decription && (
+                <Paragraph className="mt-2" type="p3" label={decription} />
+              )}
+            </section>
+          </section>
+          <section className="mt-4 sm:mt-0 md:ml-14">
+            <Paragraph type="p1" label="Үзвэрийн цагууд:" className="sm:mt-8" />
+            <section className="flex flex-wrap gap-2">
+              {times &&
+                times.map((time) => (
+                  <section key={time.id} className="mt-6">
+                    <Button
+                      key={time.id}
+                      onClick={() => onOrder(time.id)}
+                      className="w-36"
+                    >
+                      <Paragraph
+                        type="p1"
+                        label={moment(time.startTime).format("hh:mm")}
+                        color="white"
+                      />
+                    </Button>
+                  </section>
+                ))}
+            </section>
+          </section>
         </section>
       </section>
     </section>

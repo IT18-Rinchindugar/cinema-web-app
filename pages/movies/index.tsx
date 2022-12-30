@@ -14,18 +14,17 @@ export default function Home() {
           <Heading type="h2" label="Үзвэрийн цагаа сонгоно уу" color="white" />
           <div className="w-full mt-2 h-0.5 bg-grey rounded" />
         </section>
-        <section className="mt-11 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-12">
+        <section className="mt-11 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-12">
           {data &&
             data.map((movie) => (
-              <section
-                className="flex justify-center items-center"
-                key={movie.id}
-              >
-                <MovieCard
-                  name={movie.name}
-                  thumbnailImage={movie.poster}
-                  onOrder={() => router.push(`/movies/${movie.id}`)}
-                />
+              <section className="flex justify-center " key={movie.id}>
+                <section>
+                  <MovieCard
+                    name={movie.name}
+                    thumbnailImage={movie.poster}
+                    onOrder={() => router.push(`/movies/${movie.id}`)}
+                  />
+                </section>
               </section>
             ))}
         </section>

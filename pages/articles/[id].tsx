@@ -59,7 +59,11 @@ export default function ArticleDetail(props: any) {
           <section className="bg-[#343434] rounded-xl w-full sm:w-3/4 h-full mb-4 sm:mr-8">
             {article && (
               <section className="bg-[#343434] w-full rounded-xl p-4">
-                <Paragraph className="mt-3" type="p2" label={article.title} />
+                <Paragraph
+                  className="sm:mt-3"
+                  type="p2"
+                  label={article.title}
+                />
                 <section className="w-full mt-4">
                   <Image
                     height={374}
@@ -69,11 +73,13 @@ export default function ArticleDetail(props: any) {
                     alt={""}
                   />
                 </section>
-                <Paragraph
-                  className="mt-3"
-                  type="p2"
-                  label={article.description}
-                />
+                {article?.description && (
+                  <Paragraph
+                    className="mt-3"
+                    type="p2"
+                    label={article.description}
+                  />
+                )}
                 <section className="parse-container">
                   {parse(article.content)}
                 </section>
