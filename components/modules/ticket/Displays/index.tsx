@@ -19,14 +19,11 @@ function Display(props: DisplayType) {
   const { selectSeat, onChange, seats } = props;
   return (
     <section className="w-full">
+      <section className="absolute">
+        <Heading type="h3" label="Эгнээ" color="green" />
+      </section>
       <section className="mt-6 overflow-auto">
         <section className="w-full flex ml-[23rem]">
-          <Heading
-            type="h3"
-            label="Эгнээ"
-            className="absolute left-3"
-            color="green"
-          />
           <section className="flex justify-center mb-6">
             <figure className="!w-[38rem]">
               <Image src={DisplayImage} width={608} alt="" />

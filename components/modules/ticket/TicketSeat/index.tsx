@@ -25,12 +25,14 @@ function TicketSeat(props: TicketSeatType) {
     <section
       className={`mb-2.5 w-full scroll-smooth flex justify-start pl-8 ${className}`}
     >
-      <Heading
-        type="h3"
-        color="green"
-        label={`${rowNum}-`}
-        className="mr-8 absolute left-3"
-      />
+      <section className="absolute ">
+        <Heading
+          type="h3"
+          color="green"
+          label={`${rowNum}-`}
+          className="relative -left-8"
+        />
+      </section>
       {seats &&
         seats.map((col) => (
           <SeatNumberButton
