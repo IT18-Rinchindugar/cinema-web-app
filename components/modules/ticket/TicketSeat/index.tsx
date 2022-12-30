@@ -22,28 +22,30 @@ function TicketSeat(props: TicketSeatType) {
   const { data } = useContext(MovieSeatContext);
   const { onSelectSeat, className, seats, selectSeat, rowNum } = props;
   return (
-    <section
-      className={`mb-2.5 w-full scroll-smooth flex justify-start pl-8 ${className}`}
-    >
-      <section className="absolute ">
+    <section>
+      <section className="absolute">
         <Heading
           type="h3"
           color="green"
           label={`${rowNum}-`}
-          className="relative -left-8"
+          className="relative"
         />
       </section>
-      {seats &&
-        seats.map((col) => (
-          <SeatNumberButton
-            selected={selectSeat.some((s) => s.seatId === col.id)}
-            key={col.id}
-            seatNumber={col.seatName}
-            onClick={() => onSelectSeat(col.id)}
-            className={`${!col.isAvailable && "invisible"}`}
-            disabled={data?.bookedSeats?.some((c) => c.id === col.id)}
-          />
-        ))}
+      <section
+        className={`mb-2.5 w-full scroll-smooth flex justify-start pl-8 ${className}`}
+      >
+        {seats &&
+          seats.map((col) => (
+            <SeatNumberButton
+              selected={selectSeat.some((s) => s.seatId === col.id)}
+              key={col.id}
+              seatNumber={col.seatName}
+              onClick={() => onSelectSeat(col.id)}
+              className={`${!col.isAvailable && "invisible"}`}
+              disabled={data?.bookedSeats?.some((c) => c.id === col.id)}
+            />
+          ))}
+      </section>
     </section>
   );
 }

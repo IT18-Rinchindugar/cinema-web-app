@@ -27,7 +27,7 @@ function MovieTimeCard(props: MovieTimeCardType) {
     decription,
   } = props;
   return (
-    <section className="w-full flex justify-center">
+    <section className="w-full flex justify-center ml-3">
       <section className={`sm:flex ${className}`}>
         <figure className="h-45 w-[332px]">
           <Image
