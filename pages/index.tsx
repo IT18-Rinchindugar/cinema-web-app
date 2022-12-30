@@ -15,10 +15,12 @@ import uuid from "react-uuid";
 import { getDeviceToken } from "context/movieSeatContext";
 import { ArticleType } from "@/types/modules/article";
 import { getArticles } from "api/articleClient";
+import { useMinWidth } from "lib/hooks";
 
 export default function Home() {
   const router = useRouter();
   const [articles, setArticles] = useState<ArticleType[]>([]);
+  const { sm } = useMinWidth();
   const { data: upcomingMovies } = useMoviesUpcoming();
   const { data: showingMovies } = useMoviesNowShowing();
 
@@ -59,7 +61,7 @@ export default function Home() {
             color="white"
           />
         </section>
-        <section className="mt-11 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-12">
+        <section className="mt-11 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-12">
           {showingMovies &&
             showingMovies.map((movie) => (
               <section key={movie.id}>
@@ -146,7 +148,7 @@ export default function Home() {
               />
             </Button>
           </section>
-          <section className="mt-11 w-full grid grid-cols-1 md:grid-cols-2 gap-10 rounded-lg overflow-hidden">
+          <section className="mt-11 w-full grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-10 rounded-lg overflow-hidden">
             {articles &&
               articles.length > 0 &&
               articles.map((article) => (
@@ -159,14 +161,29 @@ export default function Home() {
               ))}
           </section>
         </section>
+        <section className="mt-11 w-full flex flex-col items-center justify-center">
+          <section className="max-w-[29.188rem]">
+            <Heading
+              type="h3"
+              label="Манай Facebook хуудсанд LIKE дарж нэгдээрэй"
+              className="h5 sm:h3"
+            />
+          </section>
+          <section className="w-[335px] sm:w-[442px] sm:mb-4">
+            <iframe
+              src={`https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D100066965771849&tabs=timeline&width=${
+                !sm ? 335 : 442
+              }&height=${
+                !sm ? 290 : 442
+              }&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&appId=591617365263763`}
+              width={!sm ? 335 : 442}
+              height={!sm ? 290 : 442}
+              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+              className="w-full mt-4"
+            ></iframe>
+          </section>
+        </section>
       </Container>
-      <div className="h-10" />
-      {/* <section>
-        <FacebookEmbed
-          url="https://www.facebook.com/andrewismusic/posts/451971596293956"
-          width={550}
-        />
-      </section> */}
     </section>
   );
 }

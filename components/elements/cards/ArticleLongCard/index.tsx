@@ -37,7 +37,7 @@ function ArticleLongCard(props: ArticleLongCardType) {
           placeholder="blur"
           quality={100}
           alt="thumbnail image"
-          className="rounded-lg"
+          className="rounded-lg h-[6.375rem] sm:h-[12rem]"
         />
       </figure>
       <section className="sm:max-w-[20rem] flex flex-col pl-4">
@@ -45,7 +45,7 @@ function ArticleLongCard(props: ArticleLongCardType) {
           type="h2"
           label={title}
           color="white"
-          className="mt-2 h5 sm:h2"
+          className="mt-2 h-[4rem] sm:h-[8.5rem] overflow-hidden h5 sm:h2"
         />
         <section className="mt-2 w-full text-center">
           <Button onClick={onClick}>

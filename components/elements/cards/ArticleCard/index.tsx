@@ -21,7 +21,11 @@ function ArticleCard(props: ArticleCardType) {
         src={thumbnail || "/default.jpg"}
         alt={""}
       />
-      <Paragraph className="mt-3" type="p2" label={title} />
+      <Paragraph
+        className="mt-3 sm:h-[7.5rem] overflow-hidden"
+        type="p2"
+        label={title}
+      />
       <section className="mt-2 w-full text-right">
         <Button onClick={onClick}>
           <Paragraph

@@ -19,7 +19,7 @@ function MovieCard(props: MovieCardType) {
     thumbnailImage = "https://www.urgoo.mn/Files/FilmPosterGraphic/HO00001106.jpg",
   } = props;
   return (
-    <section className={`max-w-[20.125rem] text-center ${className}`}>
+    <section className={`max-w-[22rem] text-center ${className}`}>
       <figure className="h-45 w-45">
         <Image
           src={thumbnailImage}
@@ -31,11 +31,22 @@ function MovieCard(props: MovieCardType) {
           quality={100}
           alt="thumbnail image"
           onClick={onOrder}
-          className="cursor-pointer"
+          className="cursor-pointer h-[13.75rem] sm:h-[26rem]"
         />
       </figure>
-      <Heading label={name} color="white" className="mt-2 h5 sm:h2" />
-      <Button onClick={onOrder} className="my-6 sm:!px-9 sm:!py-3">
+      <Heading
+        label={name}
+        color="white"
+        className={`mt-2 max-h-8 overflow-hidden ${
+          name.length > 15 ? "text-xs sm:h4 sm:max-h-10" : "h5 sm:h2"
+        }`}
+      />
+      <Button
+        onClick={onOrder}
+        className={`sm:!px-9 sm:!py-3 ${
+          name.length > 15 ? "my-2 sm:my-2.5" : "my-5"
+        }`}
+      >
         <Paragraph type="p2" label="Захиалах" color="white" />
       </Button>
     </section>
