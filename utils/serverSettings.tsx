@@ -22,6 +22,9 @@ const SERVER_SETTINGS = {
   getArticles: {
     url: "articles",
   },
+  getSliders: {
+    url: "sliders",
+  },
 };
 
 export default SERVER_SETTINGS;

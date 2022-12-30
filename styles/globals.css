@@ -168,6 +168,10 @@
     height: 80vh;
   }
 
+  .h-screen-90 {
+    height: 90vh;
+  }
+
   .h-screen-40 {
     height: 40vh;
   }

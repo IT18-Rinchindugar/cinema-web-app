@@ -4,9 +4,15 @@ import slide from "assets/images/slide01.jpg";
 import { Carousel } from "react-responsive-carousel";
 import { ArrowNext, ArrowPrev } from "@/components/elements/icons";
 import { useMinWidth } from "lib/hooks";
+import { SliderType } from "api/sliderClient";
 
-function CarouselX() {
+type CarouselXType = {
+  sliders: SliderType[];
+};
+
+function CarouselX({ sliders }: CarouselXType) {
   const { sm } = useMinWidth();
+
   return (
     <Carousel
       autoPlay
@@ -49,15 +55,20 @@ function CarouselX() {
       centerMode
       showStatus={false}
     >
-      <div className="mx-1 lg:mx-4 h-[14rem] lg:h-full">
-        <Image className="h-full" src={slide} alt={""} />
-      </div>
-      <div className="mx-1 lg:mx-2 h-[14rem] lg:h-full">
-        <Image className="h-full" src={slide} alt={""} />
-      </div>
-      <div className="mx-1 lg:mx-4 h-[14rem] lg:h-full">
-        <Image className="h-full" src={slide} alt={""} />
-      </div>
+      {sliders.map((slider) => (
+        <div
+          key={slider.id}
+          className="mx-1 lg:mx-4 h-[14rem] lg:h-screen-80 overflow-hidden"
+        >
+          <Image
+            className="h-screen-80 overflow-hidden"
+            width={1456}
+            height={766}
+            src={slider?.image || slide}
+            alt={""}
+          />
+        </div>
+      ))}
     </Carousel>
   );
 }

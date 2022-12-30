@@ -16,10 +16,12 @@ import { getDeviceToken } from "context/movieSeatContext";
 import { ArticleType } from "@/types/modules/article";
 import { getArticles } from "api/articleClient";
 import { useMinWidth } from "lib/hooks";
+import { getSliders, SliderType } from "api/sliderClient";
 
 export default function Home() {
   const router = useRouter();
   const [articles, setArticles] = useState<ArticleType[]>([]);
+  const [sliders, setSliders] = useState<SliderType[]>([]);
   const { sm } = useMinWidth();
   const { data: upcomingMovies } = useMoviesUpcoming();
   const { data: showingMovies } = useMoviesNowShowing();
@@ -28,9 +30,14 @@ export default function Home() {
     await getArticles({ pagination: {} }).then((res) => setArticles(res.rows));
   };
 
+  const fetchSlider = async () => {
+    await getSliders().then((res) => setSliders(res.rows));
+  };
+
   useEffect(() => {
     // Fetch Data
     fetch();
+    fetchSlider();
     const deviceToken = getDeviceToken();
     if (!deviceToken) {
       const generateToken = uuid();
@@ -40,7 +47,7 @@ export default function Home() {
 
   return (
     <section>
-      <CarouselX />
+      {sliders && sliders.length > 0 && <CarouselX sliders={sliders} />}
       <Container>
         <section className="w-full text-center">
           <Button className="core-lg sm:w-[21.5rem]">
