@@ -5,6 +5,7 @@ import { Carousel } from "react-responsive-carousel";
 import { ArrowNext, ArrowPrev } from "@/components/elements/icons";
 import { useMinWidth } from "lib/hooks";
 import { SliderType } from "api/sliderClient";
+import imageResizer, { imageLoader } from "utils/imageResizer";
 
 type CarouselXType = {
   sliders: SliderType[];
@@ -61,11 +62,15 @@ function CarouselX({ sliders }: CarouselXType) {
           className="mx-1 lg:mx-4 h-[14rem] lg:h-screen-80 overflow-hidden"
         >
           <Image
-            className="h-screen-80 overflow-hidden"
+            className="h-screen-40 sm:h-screen-80 overflow-hidden"
             width={1456}
             height={766}
             src={slider?.image || slide}
             alt={""}
+            loader={imageLoader}
+            blurDataURL={imageResizer(slider?.image || "", 100, 100, 10)}
+            placeholder="blur"
+            quality={100}
           />
         </div>
       ))}
