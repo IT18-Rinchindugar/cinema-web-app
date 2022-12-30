@@ -17,11 +17,13 @@ import { ArticleType } from "@/types/modules/article";
 import { getArticles } from "api/articleClient";
 import { useMinWidth } from "lib/hooks";
 import { getSliders, SliderType } from "api/sliderClient";
+import Loading from "@/components/elements/loading";
 
 export default function Home() {
   const router = useRouter();
   const [articles, setArticles] = useState<ArticleType[]>([]);
   const [sliders, setSliders] = useState<SliderType[]>([]);
+  const [loading, setLoading] = useState<boolean>(false);
   const { sm } = useMinWidth();
   const { data: upcomingMovies } = useMoviesUpcoming();
   const { data: showingMovies } = useMoviesNowShowing();
@@ -31,11 +33,14 @@ export default function Home() {
   };
 
   const fetchSlider = async () => {
-    await getSliders().then((res) => setSliders(res.rows));
+    await getSliders()
+      .then((res) => setSliders(res.rows))
+      .finally(() => setLoading(false));
   };
 
   useEffect(() => {
     // Fetch Data
+    setLoading(true);
     fetch();
     fetchSlider();
     const deviceToken = getDeviceToken();
@@ -45,11 +50,21 @@ export default function Home() {
     }
   }, []);
 
+  if (loading) {
+    return (
+      <section className="flex justify-center -mt-20">
+        <section className="w-40 sm:w-96">
+          <Loading />
+        </section>
+      </section>
+    );
+  }
+
   return (
     <section>
       {sliders && sliders.length > 0 && <CarouselX sliders={sliders} />}
       <Container>
-        <section className="w-full text-center">
+        <section className="w-full text-center sm:mt-11">
           <Button className="core-lg sm:w-[21.5rem]">
             <Heading
               label="МАНАЙ ТЕАТРТ"
