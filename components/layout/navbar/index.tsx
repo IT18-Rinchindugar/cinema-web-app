@@ -30,7 +30,7 @@ function Navbar() {
   ];
 
   return (
-    <header className="core-lg">
+    <header className="fixed top-0 z-50 core-lg w-full">
       <Container>
         <div className="flex items-center h-16 lg:h-24">
           <div className="w-2/6 items-center">

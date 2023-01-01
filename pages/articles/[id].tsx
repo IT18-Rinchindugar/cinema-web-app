@@ -59,9 +59,9 @@ export default function ArticleDetail(props: any) {
           <section className="bg-[#343434] rounded-xl w-full sm:w-3/4 h-full mb-4 sm:mr-8">
             {article && (
               <section className="bg-[#343434] w-full rounded-xl p-4">
-                <Paragraph
-                  className="sm:mt-3"
-                  type="p2"
+                <Heading
+                  className="sm:mt-3 font-bold"
+                  type="h3"
                   label={article.title}
                 />
                 <section className="w-full mt-4">

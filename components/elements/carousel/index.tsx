@@ -23,7 +23,7 @@ function CarouselX({ sliders }: CarouselXType) {
       renderArrowPrev={(clickHandler, hasPrev) =>
         hasPrev && (
           <button
-            className="absolute top-[40%] left-10 z-50"
+            className="absolute top-[40%] left-10 z-30"
             onClick={clickHandler}
           >
             <ArrowPrev
@@ -38,7 +38,7 @@ function CarouselX({ sliders }: CarouselXType) {
       renderArrowNext={(clickHandler, hasNext) =>
         hasNext && (
           <button
-            className="absolute top-[40%] right-10 z-50"
+            className="absolute top-[40%] right-10 z-30"
             onClick={clickHandler}
           >
             <section>

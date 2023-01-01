@@ -9,6 +9,7 @@ import LoogDisplay from "@/components/modules/ticket/Displays/Loog";
 function TicketNumber() {
   const { ticket, data, ticketCount, selectSeats, onChangeSeats } =
     useContext(MovieSeatContext);
+
   const router = useRouter();
   const onChange = (type: string, seatId: string) => {
     if (ticket[type]?.ADULT) {

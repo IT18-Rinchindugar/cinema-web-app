@@ -11,6 +11,7 @@ export default function App({ Component, pageProps }: AppProps) {
     <MovieSeatContextProvider>
       <PaymentProvider>
         <Layout>
+          <div className="h-16 lg:h-[6rem]" />
           <Component {...pageProps} />
         </Layout>
       </PaymentProvider>
