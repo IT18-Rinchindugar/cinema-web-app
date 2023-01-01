@@ -45,6 +45,15 @@ export default function ArticleDetail(props: any) {
         <title>{article?.title}</title>
         <meta property="og:title" content={article?.title} key="title" />
       </Head>
+      <Head>
+        <meta property="og:title" content={article?.title} key="title" />
+      </Head>
+      <Head>
+        <meta property="og:description" content={article?.title} key="Image" />
+      </Head>
+      <Head>
+        <meta property="og:image" content={article?.image} key="Image" />
+      </Head>
       <Container>
         <section className="mt-14">
           <Heading
