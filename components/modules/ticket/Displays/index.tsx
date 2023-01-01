@@ -19,7 +19,7 @@ function Display(props: DisplayType) {
   const { selectSeat, onChange, seats } = props;
   return (
     <section className="w-full">
-      <section className="absolute">
+      <section className="absolute bg-background h-14 w-14">
         <Heading type="h3" label="Эгнээ" color="green" />
       </section>
       <section className="mt-6 overflow-auto">

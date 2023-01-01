@@ -23,7 +23,7 @@ function TicketSeat(props: TicketSeatType) {
   const { onSelectSeat, className, seats, selectSeat, rowNum } = props;
   return (
     <section>
-      <section className="absolute">
+      <section className="absolute bg-background w-8 h-8">
         <Heading
           type="h3"
           color="green"
