@@ -22,7 +22,7 @@ function ArticleLongCard(props: ArticleLongCardType) {
     <section
       className={`flex !w-full justify-between bg-[#343434] p-2 sm:p-5 rounded-lg ${className}`}
     >
-      <figure className="!min-w-[8.75rem] md:!min-w-[12.75rem]">
+      <figure className="!min-w-[8.75rem] h-[101px] sm:h-auto md:!min-w-[12.75rem]">
         <Image
           src={thumbnailImage || DEFAULT_IMG}
           width={296}

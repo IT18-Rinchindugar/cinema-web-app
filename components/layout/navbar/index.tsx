@@ -36,7 +36,7 @@ function Navbar() {
           <div className="w-2/6 items-center">
             <Link href="/">
               <section className="w-[18rem] lg:w-[30rem] mt-3">
-                <Logo size={350} />
+                <Logo />
               </section>
             </Link>
           </div>

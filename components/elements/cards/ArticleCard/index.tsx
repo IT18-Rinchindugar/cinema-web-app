@@ -17,7 +17,7 @@ function ArticleCard(props: ArticleCardType) {
       <Image
         height={374}
         width={424}
-        className="rounded-xl max-h-36"
+        className="rounded-xl max-h-40 md:h-[190px]"
         src={thumbnail || "/default.jpg"}
         alt={""}
       />

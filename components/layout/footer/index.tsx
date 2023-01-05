@@ -7,6 +7,7 @@ import BrandLogo from "assets/images/brand.svg";
 import Link from "next/link";
 
 function Footer() {
+  const getYear = new Date();
   return (
     <footer className="mt-10">
       <Container>
@@ -59,12 +60,20 @@ function Footer() {
         </section>
       </Container>
       <section className="w-full bg-[#000000] h-32 flex flex-col justify-center items-center">
-        <Paragraph
-          type="p3"
-          label="&#169; 2022. Бүх эрх хуулиар хамгаалагдсан"
-          color="grey"
-          className="mb-4"
-        />
+        <section className="flex">
+          <Paragraph
+            type="p3"
+            label="&#169;"
+            color="grey"
+            className="mb-4 mr-1"
+          />
+          <Paragraph
+            type="p3"
+            label={`${getYear.getFullYear()}. Бүх эрх хуулиар хамгаалагдсан`}
+            color="grey"
+            className="mb-4"
+          />
+        </section>
         <BrandLogo />
       </section>
     </footer>

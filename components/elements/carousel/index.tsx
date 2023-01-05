@@ -59,10 +59,10 @@ function CarouselX({ sliders }: CarouselXType) {
       {sliders.map((slider) => (
         <div
           key={slider.id}
-          className="mx-1 lg:mx-4 h-[14rem] lg:h-screen-80 overflow-hidden"
+          className="mx-1 lg:mx-4 h-screen-30 lg:h-screen-80 overflow-hidden"
         >
           <Image
-            className="h-screen-40 sm:h-screen-80 overflow-hidden"
+            className="h-screen-30 sm:h-screen-80 overflow-hidden"
             width={1456}
             height={766}
             src={slider?.image || slide}
