@@ -2,31 +2,30 @@
 import ArticleCard from "@/components/elements/cards/ArticleCard";
 import Container from "@/components/elements/container";
 import { Heading, Paragraph } from "@/components/elements/typography";
-import { ArticleDetailType, ArticleType } from "@/types/modules/article";
+import { ArticleType } from "@/types/modules/article";
 import { getArticleById, getArticles } from "api/articleClient";
 import parse from "react-html-parser";
 import Image from "next/image";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { FacebookShareButton, FacebookIcon } from "next-share";
-import Head from "next/head";
+import { NextSeo } from "next-seo";
 
 export const getServerSideProps = async (props: any) => {
   const { id } = props.query;
+  const article = await getArticleById(id);
+
   return {
-    props: { articleId: id },
+    props: { articleId: id, article },
   };
 };
 
 export default function ArticleDetail(props: any) {
-  const { articleId } = props;
-  const [loading, setLoading] = useState<boolean>(false);
-  const [article, setArticle] = useState<ArticleDetailType | undefined>();
+  const { articleId, article } = props;
   const [articles, setArticles] = useState<ArticleType[]>([]);
   const router = useRouter();
 
   const fetch = async () => {
-    await getArticleById(articleId).then((res) => setArticle(res));
     await getArticles({
       query: { unlessId: articleId },
       pagination: {
@@ -41,19 +40,24 @@ export default function ArticleDetail(props: any) {
 
   return (
     <section>
-      <Head>
-        <title>{article?.title}</title>
-        <meta property="og:title" content={article?.title} key="title" />
-      </Head>
-      <Head>
-        <meta property="og:title" content={article?.title} key="title" />
-      </Head>
-      <Head>
-        <meta property="og:description" content={article?.title} key="Image" />
-      </Head>
-      <Head>
-        <meta property="og:image" content={article?.image} key="Image" />
-      </Head>
+      <NextSeo
+        title={article?.title}
+        description={article?.title}
+        canonical={`https://umateatr.mn/articles/${articleId}`}
+        openGraph={{
+          url: `https://umateatr.mn/articles/${articleId}`,
+          title: article?.title,
+          description: article?.title,
+          images: [
+            {
+              url: `${article?.image}?s=600x360&t=fill&q=100`,
+              width: 600,
+              height: 360,
+              alt: article?.title,
+            },
+          ],
+        }}
+      />
       <Container>
         <section className="mt-14">
           <Heading
@@ -94,7 +98,7 @@ export default function ArticleDetail(props: any) {
                 </section>
                 <section className="w-full flex justify-end mt-2">
                   <FacebookShareButton
-                    url={`${window.location.href}`}
+                    url={`https://umateatr.mn/articles/${article?.id}`}
                     quote={article.title}
                   >
                     <section className="flex items-center bg-[#4267B2] px-4 py-2 rounded">
