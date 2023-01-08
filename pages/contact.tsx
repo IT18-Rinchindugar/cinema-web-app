@@ -48,7 +48,7 @@ export default function Contact() {
               <Location width={24} height={34} fill={Colors.white} />
               <Heading
                 type="h5"
-                label="Хаяг: Өмнөговь аймаг, Даланзадгад"
+                label="Хаяг: Өмнөговь аймаг, Даланзадгад сум, 6-р баг"
                 className="ml-3"
               />
             </section>
@@ -56,13 +56,17 @@ export default function Contact() {
               <Mail width={24} height={34} fill={Colors.white} />
               <Heading
                 type="h5"
-                label="Имэйл: info@umateatr.mn"
+                label="Имэйл: hjtuma03@gmail.com"
                 className="ml-3"
               />
             </section>
             <section className="flex justify-start items-center mt-5">
               <PhoneSquareAlt width={24} height={34} fill={Colors.white} />
-              <Heading type="h5" label="Утас: 8817-0102" className="ml-3" />
+              <Heading
+                type="h5"
+                label="Утас: 70533210, 70533060"
+                className="ml-3"
+              />
             </section>
           </section>
         </section>

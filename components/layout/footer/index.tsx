@@ -51,7 +51,7 @@ function Footer() {
               />
             </section>
             <Heading
-              label="88170102, 88126424"
+              label="70533210, 70533060"
               type="h4"
               color="white"
               className="uppercase hover:text-primary ml-4 leading-3 text-[12px] sm:h4"
