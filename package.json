@@ -35,6 +35,7 @@
     "react-responsive-carousel": "^3.2.23",
     "react-social-media-embed": "^2.2.10",
     "react-uuid": "^2.0.0",
+    "socket.io-client": "^4.5.4",
     "swr": "^2.0.0",
     "typescript": "4.9.4",
     "yup": "^0.32.11"
