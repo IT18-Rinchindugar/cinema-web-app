@@ -1,10 +1,10 @@
 import Button from "@/components/elements/buttons";
 import Container from "@/components/elements/container";
 import { Heading, Paragraph } from "@/components/elements/typography";
+import QPayItem from "@/components/modules/payment/QPayItem";
 import { MovieSeatContext } from "context";
 import { getDeviceToken } from "context/movieSeatContext";
 import { usePayment } from "context/paymentContext";
-import Image from "next/image";
 import { useRouter } from "next/router";
 import { useContext, useState } from "react";
 import io from "socket.io-client";
@@ -44,7 +44,7 @@ export default function Success() {
         </section>
         <section className="sm:h-screen-60">
           {order && status === "PENDING" && (
-            <section className="w-full mt-8 grid ml-5 grid-cols-1 md:grid-cols-2 lg:ml-14">
+            <section className="w-full mt-8 grid ml-3 grid-cols-1 md:grid-cols-2 lg:ml-14">
               <section className="text-left mb-5">
                 <Heading type="h1" label="Хэрэглэгчийн нэр:" />
                 <Paragraph type="p2" label={`${order.booking.username}`} />
@@ -60,15 +60,11 @@ export default function Success() {
                 <Heading type="h1" label="Нийт дүн:" className="mt-2" />
                 <Paragraph type="p2" label={`${order.payment.amount}`} />
               </section>
-              <figure className="sm:mt-4">
-                <Image
-                  width={300}
-                  height={300}
-                  src={`data:image/jpeg;base64,${order.payment.response.qr_image}`}
-                  className="object-cover"
-                  alt={""}
-                />
-              </figure>
+              <QPayItem
+                urls={order.payment.response.urls}
+                qPayDeeplink={order.payment.response.qPay_shortUrl}
+                qrImage={order.payment.response.qr_image}
+              />
             </section>
           )}
           {status === "SUCCESS" && (
