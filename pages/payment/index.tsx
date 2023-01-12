@@ -47,7 +47,7 @@ function Payment() {
           <div className="w-full mt-2 h-0.5 bg-grey rounded" />
         </section>
         <Formik
-          initialValues={{ username: "", phoneNumber: "", email: "" }}
+          initialValues={{ username: "", phoneNumber: "" }}
           validationSchema={Yup.object({
             username: Yup.string()
               .min(2, "Хэтэрхий богино нэр байна")
@@ -55,9 +55,9 @@ function Payment() {
             phoneNumber: Yup.string()
               .min(8, "Утасны дугаар буруу байна")
               .required("Утасны дугаараа оруулна уу"),
-            email: Yup.string()
-              .email("И-мэйл буруу байна")
-              .required("Имэйл хаягаа оруулна уу"),
+            // email: Yup.string()
+            //   .email("И-мэйл буруу байна")
+            //   .required("Имэйл хаягаа оруулна уу"),
           })}
           onSubmit={onSubmit}
         >
@@ -101,7 +101,7 @@ function Payment() {
                       />
                     )}
                   </section>
-                  <section className={styles.inputContainer}>
+                  {/* <section className={styles.inputContainer}>
                     <label className="text-white">И-мэйл:</label>
                     <input
                       type="email"
@@ -118,7 +118,7 @@ function Payment() {
                         className="mt-2 font-light"
                       />
                     )}
-                  </section>
+                  </section> */}
                 </section>
                 <div className="w-0.5 h-2/4 mt-8 mx-16 bg-grey rounded" />
                 <section className="flex flex-col pt-8 items-center">

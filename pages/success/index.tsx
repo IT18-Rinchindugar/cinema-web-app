@@ -50,8 +50,6 @@ export default function Success() {
                 <Paragraph type="p2" label={`${order.booking.username}`} />
                 <Heading type="h1" label="Утасны дугаар:" className="mt-2" />
                 <Paragraph type="p2" label={`${order.booking.phoneNumber}`} />
-                <Heading type="h1" label="Имэйл хаяг:" className="mt-2" />
-                <Paragraph type="p2" label={`${order.booking.email}`} />
                 <Heading type="h1" label="Суудлын тоо:" className="mt-2" />
                 <Paragraph
                   type="p2"

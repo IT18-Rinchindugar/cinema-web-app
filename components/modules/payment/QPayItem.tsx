@@ -16,7 +16,11 @@ function QPayItem({ urls, qPayDeeplink, qrImage }: QPayItemProps) {
     <section>
       {isMobile ? (
         <div className="w-full">
-          <Paragraph color="white" label="QPAY сонголтууд" className="mb-2" />
+          <Paragraph
+            color="white"
+            label="QPAY сонголтууд"
+            className="mb-4 mt-2"
+          />
           {urls.map((deeplink) => (
             <QPayMobileItem
               key={qPayDeeplink}

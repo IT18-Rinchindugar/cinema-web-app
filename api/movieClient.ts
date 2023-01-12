@@ -50,7 +50,6 @@ export async function postBooking(
   user: {
     username: string;
     phoneNumber: string;
-    email: string;
   },
   provider = "QPAY"
 ): Promise<OrderType> {
