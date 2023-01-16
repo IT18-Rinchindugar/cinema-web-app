@@ -37,7 +37,7 @@ function ArticleLongCard(props: ArticleLongCardType) {
           placeholder="blur"
           quality={100}
           alt="thumbnail image"
-          className="rounded-lg w-[8.75rem] sm:w-[18.5rem] h-[6.375rem] sm:h-[12rem]"
+          className="rounded-lg w-[8.75rem] sm:w-[18.5rem] h-[5.8rem] sm:h-[10rem]"
         />
       </figure>
       <section className="sm:max-w-[20rem] flex flex-col pl-4">

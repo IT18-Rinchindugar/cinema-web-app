@@ -81,7 +81,7 @@ export default function ArticleDetail(props: any) {
                   <Image
                     height={374}
                     width={1024}
-                    className="rounded-xl h-[13.125rem] md:h-[28.75rem] max-h-96 object-cover"
+                    className="rounded-xl h-[12.125rem] md:h-[28.75rem] object-cover"
                     src={article?.image || "/default.jpg"}
                     alt={""}
                   />

@@ -15,9 +15,9 @@ function ArticleCard(props: ArticleCardType) {
   return (
     <section className="bg-[#343434] rounded-xl p-4">
       <Image
-        height={374}
+        height={364}
         width={424}
-        className="rounded-xl max-h-40 md:h-[190px]"
+        className="rounded-xl max-h-44 md:h-[152px] object-cover"
         src={thumbnail || "/default.jpg"}
         alt={""}
       />
