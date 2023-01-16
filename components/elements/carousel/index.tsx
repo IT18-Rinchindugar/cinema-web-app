@@ -27,8 +27,8 @@ function CarouselX({ sliders }: CarouselXType) {
             onClick={clickHandler}
           >
             <ArrowPrev
-              width={!sm ? 25 : 36}
-              height={!sm ? 40 : 60}
+              width={!sm ? 20 : 36}
+              height={!sm ? 32 : 60}
               fill="#fff"
               opacity={0.5}
             />
@@ -43,8 +43,8 @@ function CarouselX({ sliders }: CarouselXType) {
           >
             <section>
               <ArrowNext
-                width={!sm ? 25 : 36}
-                height={!sm ? 40 : 60}
+                width={!sm ? 20 : 36}
+                height={!sm ? 32 : 60}
                 fill="#fff"
                 opacity={0.5}
               />

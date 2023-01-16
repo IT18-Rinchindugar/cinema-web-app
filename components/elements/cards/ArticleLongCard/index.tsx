@@ -22,7 +22,7 @@ function ArticleLongCard(props: ArticleLongCardType) {
     <section
       className={`flex !w-full justify-between bg-[#343434] p-2 sm:p-5 rounded-lg ${className}`}
     >
-      <figure className="!min-w-[8.75rem] h-[101px] sm:h-auto md:!min-w-[12.75rem]">
+      <figure className="!min-w-[9rem] h-[101px] sm:h-auto md:!min-w-[12.75rem]">
         <Image
           src={thumbnailImage || DEFAULT_IMG}
           width={296}
@@ -37,7 +37,7 @@ function ArticleLongCard(props: ArticleLongCardType) {
           placeholder="blur"
           quality={100}
           alt="thumbnail image"
-          className="rounded-lg w-[8.75rem] sm:w-[18.5rem] h-[5.8rem] sm:h-[10rem]"
+          className="rounded-lg w-[9rem] sm:w-[18.5rem] h-[5.8rem] sm:h-[10rem]"
         />
       </figure>
       <section className="sm:max-w-[20rem] flex flex-col pl-4">
